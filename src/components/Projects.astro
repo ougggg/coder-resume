@@ -28,7 +28,7 @@ import ProjectCard from './ProjectCard.astro';
             <div class="projects-grid">
 
                 <!-- Project 1 -->
-                {projects.map(project => <ProjectCard project={project} />)}
+                {projects.filter(project => project.id !== 'service-project-title').map(project => <ProjectCard project={project} />)}
 
                 <!-- Project 2 -->
 

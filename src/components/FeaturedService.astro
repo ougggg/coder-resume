@@ -1,0 +1,40 @@
+---
+import { projects } from '../data/resume';
+const project = projects.find(item => item.id === 'service-project-title')!;
+---
+<article class="featured-service" aria-labelledby={project.id}>
+  <div class="container">
+    <header class="featured-masthead"><p>精选项目 <span>/ Selected work</span></p><span>从真实场景出发，让技术抵达日常。</span></header>
+    <div class="featured-layout">
+      <div class="featured-copy">
+        <p class="featured-meta"><span>{project.type}</span><span>{project.period}</span></p>
+        <h2 id={project.id}>智慧便民<br />服务平台<span class="featured-title-dot">。</span></h2>
+        <p class="featured-description">{project.description}</p>
+        <div class="tech-stack">{project.technologies.map(tech => <span>{tech}</span>)}</div>
+        <p class="featured-outcome"><strong>{project.outcome.value}<small>{project.outcome.unit}</small></strong><span>{project.outcome.label}<small>{project.outcome.note}</small></span></p>
+        <a class="featured-link" href="#flow-question">探索知识问答链路 <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="service-map" style={`--service-landscape: url("${import.meta.env.BASE_URL}assets/fairyland.webp")`}>
+        <figcaption><span>业务背后，三处工程落点</span><small>概念性技术示意 · 非产品截图</small></figcaption>
+        <div class="map-landscape" aria-hidden="true"><span>让想法<br />有迹可循</span></div>
+        <div class="map-lanes">
+          <a class="map-lane" href="#flow-retrieve"><span class="map-source"><small>智能咨询</small><strong>知识问答</strong></span><span class="map-connector" aria-hidden="true">→</span><span class="map-target"><strong>LangChain4j <span>+ RedisSearch</span></strong><small>向量检索 · 通义千问</small></span><span class="map-open" aria-hidden="true">↗</span></a>
+          <a class="map-lane" href="#decision-concurrency"><span class="map-source"><small>医疗预约</small><strong>名额竞争</strong></span><span class="map-connector" aria-hidden="true">→</span><span class="map-target"><strong>MySQL <span>/ CAS</span></strong><small>乐观锁 · 防止库存超卖</small></span><span class="map-open" aria-hidden="true">↗</span></a>
+          <a class="map-lane" href="#service-implementation"><span class="map-source"><small>通用模块</small><strong>权限校验</strong></span><span class="map-connector" aria-hidden="true">→</span><span class="map-target"><strong>Spring AOP</strong><small>自定义注解 · 轻量级校验组件</small></span><span class="map-open" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="map-footnote">基于已有项目技术记录整理。选择一条链路，查看实现细节。</p>
+      </figure>
+    </div>
+    <details class="project-disclosure featured-disclosure" id="service-implementation">
+      <summary><span class="summary-closed">查看技术实现</span><span class="summary-open">收起技术实现</span><span class="summary-symbol" aria-hidden="true">+</span></summary>
+      <ul class="project-details">{project.details.map(detail => <li>{detail.label && <strong>{detail.label}</strong>}{detail.label && ' '}{detail.text}</li>)}</ul>
+    </details>
+  </div>
+</article>
+
+<script>
+  const implementation = document.querySelector<HTMLDetailsElement>('#service-implementation');
+  document.querySelector('.map-lane[href="#service-implementation"]')?.addEventListener('click', () => {
+    if (implementation) implementation.open = true;
+  });
+</script>

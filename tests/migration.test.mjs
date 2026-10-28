@@ -12,14 +12,24 @@ const bodyText = html => html.split('<body>')[1].split('</body>')[0]
   .replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[\s\S]*?<\/script>/g, '')
   .replace(/<[^>]+>/g, '').replaceAll('&copy;', '©').replaceAll('&amp;', '&').replace(/\s+/g, '');
 
-test('all visible and disclosure content survives migration', () => {
-  assert.equal(bodyText(after), bodyText(before));
+test('original content remains present after the two-region visual sample', () => {
+  const text = bodyText(after);
+  const originalBody = before.split('<body>')[1].split('</body>')[0].replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[\s\S]*?<\/script>/g, '');
+  for (const fragment of originalBody.split(/<[^>]+>/)) {
+    const normalized = fragment.replaceAll('&copy;', '©').replaceAll('&amp;', '&').replace(/\s+/g, '');
+    if (normalized) assert.ok(text.includes(normalized), 'Missing original content: ' + normalized);
+  }
+  for (const path of ['src/data/projects.json', 'src/data/experience.json']) {
+    const previous = execFileSync('git', ['show', '7f519d3:' + path], {encoding: 'utf8'});
+    assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')), JSON.parse(previous));
+  }
 });
 test('IDs, anchor destinations and external links remain unchanged', () => {
   for (const attribute of ['id', 'aria-labelledby', 'href']) {
     const values = html => [...html.matchAll(new RegExp(`${attribute}="([^"]+)"`, 'g'))]
       .map(m => m[1]).filter(v => attribute !== 'href' || /^(#|https:|mailto:|tel:)/.test(v)).sort();
-    assert.deepEqual(values(after), values(before));
+    for (const value of values(before)) assert.ok(values(after).includes(value), `Missing ${attribute}: ${value}`);
+    if (attribute === 'id') assert.equal(new Set(values(after)).size, values(after).length, 'duplicate IDs');
   }
 });
 test('original styles and binary assets are preserved', () => {
