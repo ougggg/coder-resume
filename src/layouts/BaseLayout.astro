@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欧国烽 - Java开发 / AI工程师</title>
+    <meta name="description" content="欧国烽的个人名片 - Java开发工程师 / AI应用后端工程师">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}style.css`}>
+    <link rel="preload" href={`${import.meta.env.BASE_URL}assets/fairyland.webp`} as="image" fetchpriority="high">
+    <link rel="preload" href={`${import.meta.env.BASE_URL}assets/fonts/noto-serif-sc-400-subset.woff2`} as="font" type="font/woff2" crossorigin>
+    <noscript><style is:inline>*,*::before,*::after{animation:none!important}.menu-toggle,.motion-toggle{display:none}.nav-links{position:static;visibility:visible;opacity:1;transform:none;flex-direction:row;flex-wrap:wrap;padding:0;background:none}.nav-content{height:auto;min-height:74px;flex-wrap:wrap;padding-block:14px}.nav-links a{font-size:11px;padding:5px}.nav-links a>span{display:none}.nav-links .nav-contact{margin:0;padding:5px 10px}.navbar{position:relative;background:#0a1718}.hero-content{padding-top:60px}</style></noscript></head>
+<body>
+<a class="skip-link" href="#projects">跳到主要内容</a>
+<slot />
+<script>import '../scripts/site';</script>
+</body>
+</html>

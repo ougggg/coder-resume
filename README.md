@@ -1,6 +1,6 @@
 # Personal Profile Website
 
-基于纯静态技术栈构建的个人名片网站，以月下山水为背景，呈现一个安静而灵动的个人数字花园。
+基于 Astro + TypeScript 静态构建的个人名片网站，以月下山水为背景，呈现一个安静而灵动的个人数字花园。
 
 ## 页面与动效
 
@@ -14,7 +14,7 @@
 - 场景离开视口或页面进入后台时停止绘制；手机减少粒子，限制画布像素比和绘制频率。
 - 无 JavaScript 时正文和导航仍可访问；外部字体加载失败时回退到系统字体。
 
-背景使用本地 `assets/fairyland.webp`（约 223 KB）；原始 PNG 和完整生成提示词见 `assets/`。页面未新增运行依赖。
+背景使用本地 `public/assets/fairyland.webp`（约 223 KB）；原始 PNG 和完整生成提示词见 `public/assets/`。浏览器端不加载 UI 框架。
 
 ## 个人特色
 
@@ -29,27 +29,57 @@
 
 ## 技术栈
 
-- **核心**: HTML5, CSS3, Vanilla JavaScript (ES6+)
+- **核心**: Astro 7.4.2 静态输出、TypeScript strict、原生 CSS 与浏览器交互
 - **图标**: FontAwesome 6
 - **字体**: Inter, Noto Sans SC (Google Fonts)；标题使用本地 Noto Serif SC 400 子集（约 25 KB）
-- **容器化**: Docker (Alpine Nginx)
+- **容器化**: Docker 多阶段构建（Node → Alpine Nginx）
 
 ## 快速开始
 
 ### 本地运行
-直接双击打开 `index.html` 即可在浏览器中预览。
 
-也可使用已有的 Python 启动静态服务器：
+使用 npm 9.6.5+ 安装。系统 Node 22.11 可用于安装；项目固定了 Node 22.23.4 开发依赖，npm scripts 自动使用项目运行时，不修改系统 Node。首次安装时外层 npm 可能提示 engine warning；实际构建由项目 Node 执行。
 
 ```bash
-python -m http.server 8080 --bind 127.0.0.1
+npm ci
+npm run dev
+# http://127.0.0.1:4321
+npm run check
+npm run build
+npm test
+npm run preview
 ```
 
-访问 `http://127.0.0.1:8080`。默认没有构建步骤。
+生产产物在 `dist/`；不能再直接打开源码 HTML 或把仓库根目录当作网站发布。开发服务仅监听本机。
+
+### 内容维护
+
+- `src/pages/index.astro`：页面组合；`src/layouts/BaseLayout.astro`：元信息、全局资源及脚本入口。
+- `src/components/`：导航、首屏、项目、技能、经历、联系区域；保持原 DOM 类名与锚点。
+- `src/data/projects.json`：项目数据。字段为 id、type、number、title、period、outcome（value/unit/label/note）、description、technologies、details。
+- `src/data/experience.json`：经历数据。字段为 id、period、role、company、可选 description、details。
+- details 每项包含 text 和可选 label。新增记录可复制相应现有对象并填写真实资料；不要提交占位履历。数组顺序即展示顺序。
+- `src/data/schema.ts`：必填非空、ID 格式与唯一性、月份及起止顺序、非空技术和职责列表校验；构建遇到非法数据会失败。
+- 项目 id 同时是标题锚点，更改时须同步技能区及 RAG 的内部链接。工程决策、RAG 示意与事实说明仍在 Projects 组件中，涉及项目事实的更新要同步核对。
+- `src/scripts/site.ts`：原生交互，已添加类型；不引入客户端框架。
+- `public/style.css` 与 `public/assets/`：原样迁移的样式、图片、字体及许可。
+
+### 部署路径
+
+默认部署在域名根路径 `/`。GitHub Pages 项目站点需在构建前配置（PowerShell）：
+
+```powershell
+$env:SITE_BASE='/coder-resume/'
+$env:SITE_URL='https://ougggg.github.io'
+npm run build
+npm test
+```
+
+上传整个 `dist/` 到对应路径；资源入口使用 Astro BASE_URL，CSS 中图片和字体保持相对路径。切回根路径前清除 SITE_BASE 或设为 `/`。GitHub Pages 需要发布构建产物，不能继续直接发布源码分支根目录；本轮未修改远程 Pages 设置或进行部署。
 
 简历 PDF 沿用原来的远程地址；跨域链接是否直接下载取决于远程响应头和浏览器，可能在浏览器内打开。
 
-标题字体覆盖当前标题、装饰文案及 ASCII 字符。修改标题后请按 `assets/fonts/SOURCE.md` 更新子集；字体来源和 OFL 许可证同目录保留。项目指标沿用原简历内容，仓库未提供项目演示地址和真实截图。
+标题字体覆盖当前标题、装饰文案及 ASCII 字符。修改标题后请按 `public/assets/fonts/SOURCE.md` 更新子集；字体来源和 OFL 许可证同目录保留。项目指标沿用原简历内容，仓库未提供项目演示地址和真实截图。
 
 ### Docker 运行
 ```bash

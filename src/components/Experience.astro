@@ -1,0 +1,22 @@
+---
+import { experiences } from '../data/resume';
+import ExperienceItem from './ExperienceItem.astro';
+---
+<!-- Experience Section -->
+    <section id="experience" class="section alt-bg">
+        <div class="container">
+            <div class="section-heading fade-in"><div><p class="eyebrow"><span class="section-label">实习经历</span> 03 / MY JOURNEY</p><h2 class="section-title">走过的路，<span>皆为养分。</span></h2></div><p class="section-intro">在真实的业务里打磨技术，<br>在每一次探索中，拓宽自己的边界。</p></div>
+            <div class="timeline">
+
+                <!-- Experience 1 -->
+                {experiences.map(experience => <ExperienceItem experience={experience} />)}
+
+                <!-- Experience 2 -->
+
+
+                <!-- Experience 3 -->
+
+
+            </div>
+        </div>
+    </section>

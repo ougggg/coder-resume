@@ -1,0 +1,77 @@
+[
+  {
+    "id": "cloud-project-title",
+    "type": "企业级云图库平台",
+    "number": "01",
+    "title": "企业级智能云图之家",
+    "period": "2025.04 - 2025.06",
+    "outcome": {
+      "value": "400",
+      "unit": "%",
+      "label": "接口响应速度提升",
+      "note": "Caffeine + Redis 多级缓存"
+    },
+    "description": "基于 Spring Boot 的高可用、易扩展的云图库系统。系统核心围绕用户、图片和空间三大模块，构建了企业级云图库平台。",
+    "technologies": [
+      "Spring Boot",
+      "MyBatis-Plus",
+      "Redis",
+      "Caffeine",
+      "CompletableFuture",
+      "阿里云OSS"
+    ],
+    "details": [
+      {
+        "label": "多级缓存架构：",
+        "text": "设计 Caffeine + Redis 二级缓存体系，接口响应速度提升 400%。"
+      },
+      {
+        "label": "AI 工程化：",
+        "text": "深度集成阿里云千问大模型，实现文生图、扩图及人物风格重绘。"
+      },
+      {
+        "label": "高并发数据采集：",
+        "text": "利用 Jsoup + CompletableFuture 构建高并发爬虫。"
+      },
+      {
+        "label": "数据一致性：",
+        "text": "采用 Redis SCAN 异步清理策略保证数据一致性。"
+      }
+    ]
+  },
+  {
+    "id": "service-project-title",
+    "type": "综合服务系统",
+    "number": "02",
+    "title": "智慧便民服务平台",
+    "period": "2025.02 - 2025.04",
+    "outcome": {
+      "value": "24",
+      "unit": "h",
+      "label": "全天候智能咨询",
+      "note": "LangChain4j + RAG 知识检索"
+    },
+    "description": "含政务办理、医疗预约及 AI 智能助手三大模块。利用 RAG 技术提供 24 小时智能咨询服务。",
+    "technologies": [
+      "Spring Boot 3",
+      "LangChain4j",
+      "RedisSearch",
+      "Spring Session",
+      "MySQL"
+    ],
+    "details": [
+      {
+        "label": "AI 智能助手集成：",
+        "text": "基于 LangChain4j 快速对接通义千问大模型，利用 RedisSearch 存储知识库向量。"
+      },
+      {
+        "label": "业务流程与并发控制：",
+        "text": "针对预约挂号场景，采用 MySQL 乐观锁 (CAS) 机制防止库存超卖。"
+      },
+      {
+        "label": "通用模块与权限设计：",
+        "text": "利用 Spring AOP + 自定义注解搭建轻量级权限校验组件。"
+      }
+    ]
+  }
+]

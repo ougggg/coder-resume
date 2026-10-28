@@ -1,0 +1,57 @@
+[
+  {
+    "id": "experience-1",
+    "period": "2025.09 - 至今",
+    "role": "全栈开发工程师",
+    "company": "广州划时代智能科技发展有限公司",
+    "details": [
+      {
+        "label": "架构搭建与效能：",
+        "text": "主导平台从 0 到 1 全栈研发 (Spring Boot 3 + Vue 3)，引入 OpenAPI + AI 代码生成模式。"
+      },
+      {
+        "label": "多租户 RAG 架构：",
+        "text": "设计基于 RedisSearch 的逻辑隔离架构，实现单用户独立的知识库检索。"
+      },
+      {
+        "label": "AIGC 与视觉集成：",
+        "text": "在后端集成 OpenCV 实现人脸检测，对接大模型落地“人脸识别到风格迁移”链路。"
+      },
+      {
+        "label": "IM 系统与 Agent：",
+        "text": "构建 WebSocket 实时通信系统，采用复合索引 + 游标分页彻底解决海量消息分页瓶颈。"
+      }
+    ]
+  },
+  {
+    "id": "experience-2",
+    "period": "2025.07 - 2025.08",
+    "role": "Java开发实习生",
+    "company": "广州粤嵌通信科技股份有限公司",
+    "description": "铁路智能助手系统",
+    "details": [
+      {
+        "label": "Agent 工具链：",
+        "text": "利用 LangChain4j 将 JDBC/MyBatis 封装为 AI 可调用的原子工具，实现 Text-to-SQL 能力。"
+      },
+      {
+        "label": "RAG 政策问答：",
+        "text": "构建轻量级向量知识库，对铁路退改签规则进行向量化处理，实现了基于语义的政策咨询功能。"
+      }
+    ]
+  },
+  {
+    "id": "experience-3",
+    "period": "2023.07 - 2023.09",
+    "role": "经理助理",
+    "company": "广东渔晨农业科技有限公司",
+    "details": [
+      {
+        "text": "负责公司日常运营流程的协调与执行，优化跨部门沟通机制，提升团队协作效率。"
+      },
+      {
+        "text": "协助管理层进行项目进度追踪与资源统筹。"
+      }
+    ]
+  }
+]

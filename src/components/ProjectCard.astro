@@ -1,0 +1,21 @@
+---
+import type { Project } from '../data/schema';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<article class="project-card fade-in" aria-labelledby={project.id}>
+  <div class="card-header">
+    <p class="project-kicker"><span class="project-type">{project.type}</span><span class="project-number" aria-hidden="true">{project.number}</span></p>
+    <h3 id={project.id}>{project.title}</h3>
+    <span class="date">{project.period}</span>
+  </div>
+  <div class="project-outcome"><p class="outcome-value">{project.outcome.value}<span>{project.outcome.unit}</span></p><div><p class="outcome-label">{project.outcome.label}</p><p class="outcome-note">{project.outcome.note}</p></div></div>
+  <div class="card-body">
+    <p class="project-desc">{project.description}</p>
+    <div class="tech-stack">{project.technologies.map(tech => <span>{tech}</span>)}</div>
+    <details class="project-disclosure">
+      <summary><span class="summary-closed">查看技术实现</span><span class="summary-open">收起技术实现</span><span class="summary-symbol" aria-hidden="true">+</span></summary>
+      <ul class="project-details">{project.details.map(detail => <li>{detail.label && <strong>{detail.label}</strong>}{detail.label && ' '}{detail.text}</li>)}</ul>
+    </details>
+  </div>
+</article>

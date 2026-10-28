@@ -1,14 +1,18 @@
+type Motion = { allowed(): boolean; subscribe(listener: (allowed: boolean) => void): void };
+type Pointer = { x: number; y: number; active: boolean };
+type Rectangle = { left: number; right: number; top: number; bottom: number };
+type Particle = { x: number; y: number; radius: number; speed: number; opacity: number; drift: number; frequency: number; phase: number; pulse: number };
 (() => {
     'use strict';
 
-    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
     function createMotionPreference() {
-        const button = document.getElementById('motion-toggle');
+        const button = document.querySelector<HTMLButtonElement>('#motion-toggle');
         const label = button?.querySelector('[data-motion-label]');
-        const heroText = document.querySelector('.hero-text');
+        const heroText = document.querySelector<HTMLElement>('.hero-text');
         const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const listeners = new Set();
+        const listeners = new Set<(allowed: boolean) => void>();
         const storageKey = 'coder-resume-motion-paused';
         let manuallyPaused = false;
 
@@ -16,8 +20,8 @@
             heroText?.classList.add('has-arrived');
             heroText?.removeEventListener('animationend', onArrival);
         };
-        const onArrival = event => {
-            if (event.target === heroText.lastElementChild && event.animationName === 'arrive') markArrived();
+        const onArrival = (event: AnimationEvent) => {
+            if (event.target === heroText?.lastElementChild && event.animationName === 'arrive') markArrived();
         };
         heroText?.addEventListener('animationend', onArrival);
 
@@ -63,7 +67,7 @@
 
         return {
             allowed,
-            subscribe(listener) {
+            subscribe(listener: (allowed: boolean) => void) {
                 listeners.add(listener);
                 listener(allowed());
             }
@@ -94,14 +98,14 @@
             if (event.key === 'Escape' && isOpen) close(true);
         });
         document.addEventListener('click', event => {
-            if (isOpen && !links?.contains(event.target) && !button?.contains(event.target)) close();
+            if (isOpen && !links?.contains(event.target as Node) && !button?.contains(event.target as Node)) close();
         });
         links?.addEventListener('click', event => {
-            if (event.target.closest('a')) close();
+            if ((event.target as Element).closest('a')) close();
         });
 
         // Native anchors preserve URL hashes, browser history and scrolling behavior.
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', event => {
                 if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 const hash = anchor.getAttribute('href');
@@ -127,9 +131,9 @@
     }
 
     function createNavigation() {
-        const navbar = document.querySelector('.navbar');
-        const links = [...document.querySelectorAll('#nav-links a[href^="#"]')];
-        const sections = [...document.querySelectorAll('section[id], footer#contact')];
+        const navbar = document.querySelector<HTMLElement>('.navbar');
+        const links = [...document.querySelectorAll<HTMLElement>('#nav-links a[href^="#"]')];
+        const sections = [...document.querySelectorAll<HTMLElement>('section[id], footer#contact')];
         let activeId = '';
 
         return () => {
@@ -153,8 +157,8 @@
         };
     }
 
-    function createReveals(motion) {
-        const elements = [...document.querySelectorAll('.fade-in')];
+    function createReveals(motion: Motion) {
+        const elements = [...document.querySelectorAll<HTMLElement>('.fade-in')];
         const revealAll = () => elements.forEach(element => element.classList.add('visible'));
         if (!('IntersectionObserver' in window) || !motion.allowed()) {
             revealAll();
@@ -177,14 +181,14 @@
         });
     }
 
-    function createFireflies(canvas) {
+    function createFireflies(canvas: HTMLCanvasElement | null) {
         let context;
         try {
             context = canvas?.getContext('2d');
         } catch {
             return null;
         }
-        if (!context) return null;
+        if (!context || !canvas) return null;
 
         const sprite = document.createElement('canvas');
         sprite.width = 40;
@@ -201,16 +205,16 @@
 
         let width = 1;
         let height = 1;
-        let particles = [];
-        let exclusions = [];
+        let particles: Particle[] = [];
+        let exclusions: Rectangle[] = [];
         const depths = [
             { radius: [3, 6], speed: [1.8, 3.5], opacity: [0.2, 0.36], drift: 2, frequency: 0.3 },
             { radius: [5, 8], speed: [3.5, 5.8], opacity: [0.3, 0.48], drift: 4, frequency: 0.5 },
             { radius: [9, 11], speed: [6, 8], opacity: [0.36, 0.55], drift: 6, frequency: 0.75 }
         ];
         const depthOrder = [0, 0, 1, 0, 0, 0, 0, 1, 0, 2, 0, 0, 1, 0];
-        const randomBetween = ([min, max]) => min + Math.random() * (max - min);
-        const visibilityAt = (x, y, radius = 0) => exclusions.reduce((visibility, rectangle) => {
+        const randomBetween = ([min, max]: number[]) => min + Math.random() * (max - min);
+        const visibilityAt = (x: number, y: number, radius = 0) => exclusions.reduce((visibility, rectangle) => {
             const distanceX = Math.max(rectangle.left - x, 0, x - rectangle.right);
             const distanceY = Math.max(rectangle.top - y, 0, y - rectangle.bottom);
             // Fade outside the reading area; the whole glow remains clear of the text.
@@ -219,10 +223,10 @@
         }, 1);
 
         return {
-            setExclusions(rectangles) {
+            setExclusions(rectangles: Rectangle[]) {
                 exclusions = rectangles;
             },
-            resize(nextWidth, nextHeight) {
+            resize(nextWidth: number, nextHeight: number) {
                 const scaleX = nextWidth / width;
                 const scaleY = nextHeight / height;
                 width = Math.max(nextWidth, 1);
@@ -252,7 +256,7 @@
                     });
                 }
             },
-            draw(time, delta, pointer) {
+            draw(time: number, delta: number, pointer: Pointer) {
                 context.clearRect(0, 0, width, height);
                 const pointerX = pointer.x * width;
                 const pointerY = pointer.y * height;
@@ -285,18 +289,18 @@
         };
     }
 
-    function createScene(motion) {
+    function createScene(motion: Motion) {
         const hero = document.getElementById('hero');
         if (!hero) return { resize() {}, scroll() {} };
-        const fireflies = createFireflies(document.getElementById('fireflies'));
+        const fireflies = createFireflies(document.querySelector<HTMLCanvasElement>('#fireflies'));
         const readingAreas = [...hero.querySelectorAll('.hero-text, .hero-bottom, .scene-caption')];
-        const navbar = document.querySelector('.navbar');
+        const navbar = document.querySelector<HTMLElement>('.navbar');
         const pointer = { x: 0.5, y: 0.5, active: false };
         const position = { x: 0, y: 0, scroll: 0 };
         let bounds = hero.getBoundingClientRect();
         let visible = bounds.bottom > 0 && bounds.top < window.innerHeight;
         let running = false;
-        let frame = null;
+        let frame: number | null = null;
         let previousTime = 0;
         let sceneTime = 0;
         let targetScroll = 0;
@@ -306,7 +310,7 @@
             hero.style.setProperty('--pointer-y', `${position.y.toFixed(2)}px`);
             hero.style.setProperty('--scroll-y', `${position.scroll.toFixed(2)}px`);
         };
-        const animate = timestamp => {
+        const animate = (timestamp: number) => {
             frame = null;
             if (!running) return;
             frame = window.requestAnimationFrame(animate);
@@ -333,7 +337,7 @@
                 previousTime = 0;
                 frame = window.requestAnimationFrame(animate);
             } else {
-                window.cancelAnimationFrame(frame);
+                if (frame !== null) window.cancelAnimationFrame(frame);
                 frame = null;
                 pointer.active = false;
                 if (!motion.allowed()) {
@@ -395,8 +399,8 @@
         };
     }
 
-    function observeViewport(scene, menu, updateNavigation) {
-        let frame = null;
+    function observeViewport(scene: ReturnType<typeof createScene>, menu: ReturnType<typeof createMenu>, updateNavigation: () => void) {
+        let frame: number | null = null;
         let needsResize = true;
         const update = () => {
             frame = null;
@@ -417,7 +421,7 @@
         window.addEventListener('hashchange', () => schedule());
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) {
-                window.cancelAnimationFrame(frame);
+                if (frame !== null) window.cancelAnimationFrame(frame);
                 frame = null;
             } else {
                 schedule(true);
@@ -432,12 +436,12 @@
     }
 
     function createSystemExplorer() {
-        const lab = document.querySelector('.system-lab');
+        const lab = document.querySelector<HTMLElement>('.system-lab');
         if (!lab) return;
         const list = lab.querySelector('.flow-stages');
-        const steps = [...lab.querySelectorAll('[data-flow-step]')];
-        const panels = steps.map(step => document.getElementById(step.hash.slice(1)));
-        if (panels.some(panel => !panel)) return;
+        const steps = [...lab.querySelectorAll<HTMLAnchorElement>('[data-flow-step]')];
+        const panels = steps.map(step => document.getElementById(step.hash.slice(1))!);
+        if (!list || panels.some(panel => !panel)) return;
         list.setAttribute('role', 'tablist');
         list.setAttribute('aria-label', 'RAG 请求链路');
         steps.forEach((step, index) => {
@@ -448,7 +452,7 @@
             panels[index].setAttribute('aria-labelledby', step.id);
             panels[index].tabIndex = 0;
         });
-        const select = (index, focus = false) => {
+        const select = (index: number, focus = false) => {
             steps.forEach((step, current) => {
                 const selected = current === index;
                 step.setAttribute('aria-selected', String(selected));

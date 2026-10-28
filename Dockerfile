@@ -1,11 +1,12 @@
-# 使用轻量级的 Nginx 镜像作为基础
+FROM node:22.23.4-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+# This image serves the site at /. Subdirectory hosting is configured separately.
+RUN ASTRO_TELEMETRY_DISABLED=1 npm run build
+
 FROM nginx:alpine
-
-# 将当前目录的所有文件复制到 Nginx 的默认静态资源目录
-COPY . /usr/share/nginx/html
-
-# 暴露 80 端口
+COPY --from=build /app/dist/ /usr/share/nginx/html/
 EXPOSE 80
-
-# 启动 Nginx (默认行为，其实也可以省略 CMD)
 CMD ["nginx", "-g", "daemon off;"]
