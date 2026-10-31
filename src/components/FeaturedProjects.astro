@@ -1,0 +1,31 @@
+---
+import { projects, featuredProjects } from '../data/resume';
+---
+<section class="featured-projects" id="featured-projects" aria-labelledby="featured-heading" data-project-showcase>
+  <div class="container">
+    <header class="featured-header"><div><p class="collection-label">Selected works</p><h2 id="featured-heading">精选项目<span>把想法写进现实。</span></h2></div><a class="all-projects-link" href="#projects">全部项目 <span>{projects.length.toString().padStart(2,'0')}</span><span aria-hidden="true">↗</span></a></header>
+    <div class="project-index" data-node-rail data-project-tabs aria-label="精选项目导航">
+      <svg data-node-lines aria-hidden="true"><path /></svg>
+      {featuredProjects.map((project, index) => <a class="project-index-item" href={`#featured-panel-${project.id}`} data-project-select={project.id} aria-controls={`featured-panel-${project.id}`}>
+        <i data-node-point aria-hidden="true"></i><span class="project-index-number">{String(index+1).padStart(2,'0')}</span><strong>{project.title}</strong><span class="project-index-type">{project.type}</span>
+      </a>)}
+    </div>
+    <div class="project-panels">
+      {featuredProjects.map((project, index) => <article class="project-panel" id={`featured-panel-${project.id}`} data-project-panel={project.id} aria-labelledby={`featured-title-${project.id}`}>
+        <div class="project-story">
+          <p class="project-editorial-meta"><span>{String(index+1).padStart(2,'0')} / {project.type}</span><span>{project.period}</span></p>
+          <h3 id={`featured-title-${project.id}`}>{project.title}</h3>
+          <p class="project-editorial-description">{project.description}</p>
+          <p class="project-editorial-outcome"><strong>{project.outcome.value}<small>{project.outcome.unit}</small></strong><span>{project.outcome.label}<small>{project.outcome.note}</small></span></p>
+          <a class="project-detail-link" data-open-project href={`#${project.id}`}>查看完整项目 <span aria-hidden="true">↗</span></a>
+        </div>
+        <aside class="project-focus" aria-label={`${project.title}实现重点`}>
+          <p class="focus-caption">实现重点</p>
+          <ul>{project.details.slice(0, 3).map(detail => <li><span aria-hidden="true">↳</span>{detail.label?.replace(/[:：]$/, '') || detail.text}</li>)}</ul>
+          <p class="focus-note">技术栈与完整实现收录于项目详情。</p>
+        </aside>
+      </article>)}
+    </div>
+    <p class="collection-note">以真实项目为线索，连接技术选择与工程实践。<a href="#projects">继续探索全部作品 <span aria-hidden="true">↓</span></a></p>
+  </div>
+</section>

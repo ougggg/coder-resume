@@ -1,0 +1,111 @@
+/* Skills, journey and contact continue the ink-and-gold editorial language. */
+#skills { background: #0b120e; border-block: 1px solid #b49b6424; }
+#skills .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 64px; border: 0; }
+#skills .skill-card { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 0 22px; padding: 35px 0; border: 0; border-top: 1px solid #b49b6445; background: transparent; }
+#skills .skill-card::after { left: 70px; right: 0; bottom: 0; height: 1px; background: #c9ab6d; }
+#skills .skill-card:hover { background: none; }
+#skills .skill-top { grid-column: 1; grid-row: 1 / 4; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 26px; margin: 0; padding-top: 4px; }
+#skills .skill-icon { color: #d3ba80; font-size: 29px; height: 42px; }
+#skills .skill-top > span { color: #ae9b71; font: 15px var(--font-display); }
+#skills .skill-summary { grid-column: 2; }
+#skills .skill-summary h3 { font-size: 23px; line-height: 1.6; font-weight: 400; color: #e9e0ca; letter-spacing: 1px; margin-bottom: 8px; }
+#skills .skill-summary p { color: #b9c2ae; font-size: 14px; line-height: 1.9; margin-bottom: 14px; max-width: 390px; }
+#skills .skill-jump { grid-column: 2; justify-self: start; min-height: 44px; font-size: 12px; color: #ddc694; border-color: #b49b6459; }
+#skills .skill-jump:hover { color: #f7e9c6; border-color: #d7bc7f; }
+#skills .skill-scope { grid-column: 2; margin-top: 11px; }
+#skills .skill-scope summary { color: #b7c0ab; min-height: 44px; font-size: 12px; }
+#skills .skill-scope summary::before { border-color: #b89f6e; }
+#skills .skill-scope[open] { border-top: 1px solid #b49b642e; }
+#skills .skill-scope[open] p { color: #c3c9ba; font-size: 14px; margin-block: 9px 16px; }
+#skills .tags span { color: #c5cab9; border-radius: 0; border-color: #ad98623b; background: #131d14; }
+
+#experience { background: #080e0b; border: 0; }
+#experience .timeline { border-top: 1px solid #b49b6445; padding-top: 36px; }
+#experience .timeline-item { grid-template-columns: 205px minmax(0,1fr); padding-bottom: 50px; }
+#experience .timeline-item::before { left: 200px; top: 7px; bottom: -7px; background: #b09a6252; }
+#experience .timeline-item:last-child::before { background: linear-gradient(#b09a6252,transparent); bottom: 0; }
+#experience .timeline-dot { left: 196px; top: 9px; height: 9px; width: 9px; border-color: #d0b476; background: #0b150e; }
+#experience .timeline-item:first-child .timeline-dot { background: #d0b476; box-shadow: 0 0 13px #d0b47638; }
+#experience .timeline-date { color: #d4bd89; font: 16px/1.8 var(--font-display); letter-spacing: .5px; padding-top: 0; padding-right: 20px; }
+#experience .timeline-content { margin-left: 43px; padding-bottom: 38px; border-color: #b49b642e; }
+#experience .timeline-content h3 { color: #e9e1cc; font-size: 25px; font-weight: 400; letter-spacing: 1px; margin-bottom: 7px; }
+#experience .timeline-content h4 { color: #c1c7b6; font-size: 14px; margin-bottom: 23px; letter-spacing: .5px; }
+#experience .experience-list { gap: 14px; }
+#experience .experience-list li { color: #b5bfab; font-size: 14px; line-height: 2; max-width: 880px; padding-left: 19px; }
+#experience .experience-list li::before { width: 4px; height: 4px; top: 12px; border-radius: 0; transform: rotate(45deg); background: #b59d66; }
+#experience .experience-list strong { color: #dfdcc7; font-weight: 500; }
+#experience .role-desc { color: #cbb889; border-left: 1px solid #ad9862; padding-left: 13px; margin-block: 18px; }
+#experience .timeline-item:last-child { padding-bottom: 0; }
+#experience .timeline-item:last-child .timeline-content { padding-bottom: 0; }
+
+#contact { background: #0a120d; border-top: 1px solid #ae965e50; text-align: left; }
+#contact::before { background: linear-gradient(90deg,#0a120df7 15%,#0a120dd4 52%,#0a120d88),linear-gradient(0deg,#0a120d,transparent 60%),var(--contact-art) center 60%/cover; opacity: .7; }
+#contact .contact-info { display: grid; grid-template-columns: 1.3fr .9fr; align-items: center; gap: 32px 70px; padding-block: 65px 74px; }
+#contact .contact-info > .eyebrow { grid-column: 1 / -1; justify-content: flex-start; margin: 0 0 4px; }
+#contact .contact-star { color: #c8ad71; font-size: 31px; margin-bottom: 22px; }
+#contact .contact-info h2 { font-size: clamp(31px,3.1vw,44px); color: #eee3cb; letter-spacing: 3px; line-height: 1.65; }
+#contact .contact-info h2 span { color: #c7b889; }
+#contact .contact-statement > p { max-width: 490px; color: #b9c2ae; font-size: 14px; line-height: 2; margin-top: 22px; }
+#contact .contact-channels { position: relative; padding: 31px 0 31px 36px; border-left: 1px solid #bba06866; }
+#contact .contact-channels::before { content: ''; position: absolute; left: -4px; top: 0; width: 7px; height: 7px; border-radius: 50%; border: 1px solid #d5b77b; background: #182319; box-shadow: 0 0 12px #d4b47033; }
+#contact .email-link { display: inline-flex; gap: 26px; color: #e7d3a6; font-size: clamp(19px,1.7vw,24px); padding-block: 7px; border-color: #b49b6477; max-width: 100%; overflow-wrap: anywhere; }
+#contact .email-link:hover { color: #fff0cd; border-color: #d8bc81; }
+#contact .phone { margin: 19px 0 0; font-size: 15px; color: #d0d3be; letter-spacing: 2px; padding-block: 8px; }
+#contact .footer-bottom { border-color: #b49b643b; color: #a2af99; padding: 23px 0; min-height: 80px; gap: 15px; }
+#contact .footer-flower { color: #b59c64; }
+
+@media (max-width: 1000px) {
+ #skills .skills-grid { column-gap: 35px; }
+ #skills .skill-card { grid-template-columns: 36px minmax(0,1fr); column-gap: 17px; }
+ #skills .skill-card::after { left: 53px; }
+ #skills .skill-summary h3 { font-size: 21px; }
+ #contact .contact-info { column-gap: 36px; grid-template-columns: 1.15fr .9fr; }
+ #contact .contact-channels { padding-left: 24px; }
+ #contact .email-link { gap: 15px; }
+}
+@media (max-width: 768px) {
+ #experience .timeline-item { grid-template-columns: 140px minmax(0,1fr); }
+ #experience .timeline-item::before { left: 132px; }
+ #experience .timeline-dot { left: 128px; }
+ #experience .timeline-date { font-size: 13px; padding-right: 18px; }
+ #experience .timeline-content { margin-left: 24px; }
+ #experience .timeline-content h3 { font-size: 21px; }
+ #experience .timeline-content h4 { font-size: 13px; }
+ #contact .contact-info { grid-template-columns: 1fr; gap: 26px; padding-block: 46px 50px; }
+ #contact .contact-info > .eyebrow { margin-bottom: 10px; }
+ #contact .contact-info h2 { font-size: 34px; }
+ #contact .contact-statement > p { max-width: 460px; }
+ #contact .contact-channels { padding-block: 18px 6px; padding-left: 22px; margin-top: 7px; }
+ #contact .email-link { font-size: 23px; }
+ #contact .footer-bottom { align-items: flex-start; text-align: left; padding-block: 23px; }
+}
+@media (max-width: 560px) {
+ #skills .skills-grid { grid-template-columns: 1fr; }
+ #skills .skill-card { grid-template-columns: 36px minmax(0,1fr); padding-block: 28px; border-bottom: 0; }
+ #skills .skill-summary h3 { font-size: 22px; }
+ #skills .skill-summary p { font-size: 14px; }
+ #skills .skill-icon { font-size: 28px; }
+ #skills .skill-top { gap: 18px; }
+ #experience .timeline { padding-top: 25px; }
+ #experience .timeline-item { display: grid; grid-template-columns: minmax(0,1fr); padding-left: 25px; padding-bottom: 32px; }
+ #experience .timeline-item::before { left: 4px; top: 9px; bottom: -9px; }
+ #experience .timeline-dot { left: 0; top: 8px; }
+ #experience .timeline-date { font-size: 14px; padding-right: 0; margin: 0 0 12px; }
+ #experience .timeline-content { margin: 0; padding-bottom: 28px; }
+ #experience .timeline-content h3 { font-size: 22px; }
+ #experience .timeline-content h4 { line-height: 1.9; font-size: 13px; margin-bottom: 18px; }
+ #experience .experience-list li { font-size: 14px; padding-left: 15px; }
+ #contact .contact-info h2 { font-size: 30px; letter-spacing: 2px; }
+ #contact .contact-statement > p { font-size: 13px; }
+ #contact .email-link { font-size: 21px; gap: 16px; }
+ #contact .phone { font-size: 14px; }
+ #contact .footer-bottom { gap: 10px; font-size: 10px; }
+}
+@media print {
+ #skills,#experience,#contact { background: white; }
+ #contact::before { display: none; }
+ #skills *,#experience *,#contact * { color: #18231c !important; }
+ #contact .contact-info { padding-block: 25px; }
+ #contact .contact-channels { border-color: #777; }
+ #experience .timeline-item { break-inside: avoid; }
+}

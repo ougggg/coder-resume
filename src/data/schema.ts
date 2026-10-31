@@ -7,7 +7,8 @@ const period = text.regex(/^\d{4}\.(0[1-9]|1[0-2]) - (\d{4}\.(0[1-9]|1[0-2])|至
 const detail = z.object({ label: text.optional(), text }).strict();
 
 export const projectSchema = z.object({
-  id, type: text, number: text.regex(/^\d{2}$/), title: text, period,
+  id, type: text, number: text.regex(/^\d{2,}$/), title: text, period,
+  featured: z.boolean().default(false),
   outcome: z.object({ value: text, unit: text, label: text, note: text }).strict(),
   description: text,
   technologies: z.array(text).min(1),

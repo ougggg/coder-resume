@@ -141,7 +141,7 @@ type Particle = { x: number; y: number; radius: number; speed: number; opacity: 
             const readingLine = (navbar?.offsetHeight || 80) + 100;
             let current = sections[0]?.id;
             sections.forEach(section => {
-                if (section.getBoundingClientRect().top <= readingLine) current = section.id;
+                if (section.getBoundingClientRect().top <= readingLine) current = section.id === 'projects' ? 'featured-projects' : section.id;
             });
             if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
                 current = sections[sections.length - 1]?.id;

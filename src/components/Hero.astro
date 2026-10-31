@@ -1,36 +1,35 @@
-<section id="hero" class="hero-section concept-hero" aria-labelledby="hero-title">
-        <div class="hero-scene" aria-hidden="true">
-            <div class="scene-parallax"><div class="landscape"></div></div>
-            <div class="scene-shade"></div>
-            <div class="mist mist-back"></div>
-            <div class="mist mist-front"></div>
-            <div class="moon-halo"></div>
-            <canvas id="fireflies"></canvas>
-            <div class="scene-grain"></div>
-        </div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <p class="greeting"><span class="greeting-line"></span> A DEVELOPER'S WORLD <span class="greeting-index">/ 01</span></p>
-                <h1 id="hero-title" class="hero-title">以代码筑境，<br><em>让想象生长。</em><span class="hero-seal" aria-hidden="true">山海</span></h1>
-                <div class="hero-identity">
-                    <p class="identity-name"><span>你好，我是</span> <strong>欧国烽</strong></p>
-                    <p class="hero-role"><span>Java 开发工程师</span><span class="role-divider" aria-hidden="true">/</span><span>AI 应用后端工程师</span></p>
-                </div>
-                <p class="bio">
-                    构建可靠的后端，也让 AI 走进真实业务。<br>
-                    从多租户知识库到实时通信，<br>
-                    关注每个想法如何成为可用的产品。
-                </p>
-                <div class="cta-buttons">
-                    <a href="#service-project-title" class="btn-primary">探索我的系统 <span aria-hidden="true">↗</span></a>
-                    <a href="https://paidaxing-1374913055.cos.ap-guangzhou.myqcloud.com/%E6%AC%A7%E5%9B%BD%E7%83%BD-%E5%BC%80%E5%8F%91%E5%B7%A5%E7%A8%8B%E5%B8%88.pdf" class="btn-secondary" download="欧国烽-开发工程师.pdf">下载简历 <span aria-hidden="true">↓</span></a>
-                </div>
-                <p class="hero-note"><span class="status-dot"></span> 后端工程 · AI 应用 · 从实现到交付</p>
-            </div>
-        </div>
-        <div class="scene-caption" aria-hidden="true"><span>山海有境 · 代码无界</span><span class="scene-caption-line"></span><small>THE QUIET SIDE OF CREATION</small></div>
-        <div class="container hero-bottom">
-            <a class="scroll-down" href="#projects"><span class="scroll-icon" aria-hidden="true">↓</span><span>向下，探索更多<small>SCROLL TO EXPLORE</small></span></a>
-            <span class="scene-location" aria-hidden="true">月色入山海 <span>·</span> 灵感入代码</span>
-        </div>
-    </section>
+---
+import { featuredProjects } from '../data/resume';
+import { projectTechnologies } from '../data/selection';
+import { profile } from '../data/profile';
+---
+<section id="hero" class="hero-section a203-hero" aria-labelledby="hero-title" style={`--hero-art: url("${import.meta.env.BASE_URL}assets/a203b-landscape.webp")`}>
+  <div class="hero-scene" aria-hidden="true">
+    <div class="scene-parallax"><div class="landscape"></div></div>
+    <div class="scene-shade"></div><div class="mist mist-back"></div>
+    <canvas id="fireflies"></canvas>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <p class="hero-preface">软件工程 · AI 应用<span>Portfolio / {new Date().getFullYear()}</span></p>
+      <h1 id="hero-title" class="hero-title">{profile.name}<span class="name-seal" aria-hidden="true">代码<br />山海</span></h1>
+      <p class="hero-role">{profile.roles.map((role, index) => <><span>{role}</span>{index < profile.roles.length - 1 && <span class="role-divider" aria-hidden="true">/</span>}</>)}</p>
+      <div class="hero-introduction">{profile.introduction.map(line => <p>{line}</p>)}</div>
+      <div class="cta-buttons">
+        <a class="btn-primary" href="#featured-projects">探索我的作品 <span aria-hidden="true">↗</span></a>
+        <a class="btn-secondary" href={profile.resumeUrl} download="欧国烽-开发工程师.pdf">下载简历 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-tech-scene" aria-label="精选项目相关技术">
+    {featuredProjects.map((project, index) => <div data-hero-tech-group={project.id} hidden={index !== 0}>
+      <p class="hero-tech-context">{project.title}<span>技术切片</span></p>
+      <div class="hero-tech-rail" data-node-rail>
+        <svg data-node-lines aria-hidden="true"><path /></svg>
+        {projectTechnologies(project).slice(0, 3).map(technology => <a class="hero-tech-node" href={`#featured-panel-${project.id}`}><i data-node-point aria-hidden="true"></i><span>{technology}</span></a>)}
+      </div>
+    </div>)}
+  </div>
+  <p class="scene-caption">{profile.statement}<span aria-hidden="true">—</span></p>
+  <div class="container hero-bottom"><a class="scroll-down" href="#featured-projects"><span class="scroll-icon" aria-hidden="true">↓</span>向下，探索工程与想象</a><span class="scene-location">山海有境 · 代码无界</span></div>
+</section>

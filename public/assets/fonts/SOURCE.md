@@ -40,3 +40,16 @@ Google Fonts 响应中的完整 `unicode-range` 和 CDN 来源 URL 保存在 `so
 ```
 
 本字体只有 400 字重。使用该子集的标题应指定 `font-weight: 400`，避免浏览器自动合成粗体。字体资产及其许可应随网站一起发布，无需添加 `.gitignore` 规则。
+
+
+## 姓名书法字体
+
+- 文件：`name-ma-shan-zheng.woff2`，Ma Shan Zheng / 马善政毛笔楷书，Regular 400。
+- 用途：仅首屏姓名“欧国烽”；实际可选择的网页文字，不是图片。三字以外回退到原标题字体。
+- 来源：[Google Fonts 官方目录](https://fonts.google.com/specimen/Ma+Shan+Zheng)、[官方上游](https://github.com/googlefonts/mashanzheng)。
+- 获取日期：2026-10-28。通过 Google Fonts CSS2 API 的 `family=Ma+Shan+Zheng&display=swap&text=欧国烽` 获取官方 WOFF2 子集；字符范围为 U+56FD、U+6B27、U+70FD。
+- 官方响应 CDN 地址：`https://fonts.gstatic.com/l/font?kit=NaPecZTRCLxvwo41b4gvzkXaRMH0AWnI21o1FoW9eA&skey=13c999d73b164fc8&v=v18`。运行时使用本地资产，不请求该 CDN。
+- 大小：2328 bytes；文件头 `wOF2`。SHA-256：`d0cb1da8806a0aaa970e8b36ee474f1cc5e52203da5a2b852d94bb35c494d883`。
+- 授权：SIL Open Font License 1.1；[官方许可证](https://github.com/google/fonts/blob/main/ofl/mashanzheng/OFL.txt)完整保存在同目录 `name-ma-shan-zheng-OFL.txt`，随字体一起分发。
+- `src/styles/name-type.css` 定义独立字体族并限制到姓名，使用 Vite 处理字体 URL；Layout 的 preload 引用同一 URL，支持根路径及子路径部署。
+- 修改姓名需重新获取相应字符的子集并更新大小与哈希；不要假定该 3 字子集包含其他汉字。

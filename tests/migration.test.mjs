@@ -14,14 +14,15 @@ const bodyText = html => html.split('<body>')[1].split('</body>')[0]
 
 test('original content remains present after the two-region visual sample', () => {
   const text = bodyText(after);
-  const originalBody = before.split('<body>')[1].split('</body>')[0].replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[\s\S]*?<\/script>/g, '');
+  const originalBody = before.slice(before.indexOf('<section id="projects"')).split('</body>')[0].replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[\s\S]*?<\/script>/g, '');
   for (const fragment of originalBody.split(/<[^>]+>/)) {
     const normalized = fragment.replaceAll('&copy;', '©').replaceAll('&amp;', '&').replace(/\s+/g, '');
     if (normalized) assert.ok(text.includes(normalized), 'Missing original content: ' + normalized);
   }
   for (const path of ['src/data/projects.json', 'src/data/experience.json']) {
     const previous = execFileSync('git', ['show', '7f519d3:' + path], {encoding: 'utf8'});
-    assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')), JSON.parse(previous));
+    const current = JSON.parse(readFileSync(path, 'utf8')).map(({ featured, ...facts }) => facts);
+    assert.deepEqual(current, JSON.parse(previous));
   }
 });
 test('IDs, anchor destinations and external links remain unchanged', () => {
@@ -45,6 +46,10 @@ test('built local entry resources exist for root and subdirectory builds', () =>
   const base = process.env.SITE_BASE || '/';
   for (const [, url] of after.matchAll(/(?:href|src)="([^"#]+)"/g)) {
     if (/^(https?:|mailto:|tel:)/.test(url)) continue;
+    if (url.startsWith('data:font/woff2;base64,')) {
+      assert.equal(Buffer.from(url.split(',')[1], 'base64').subarray(0, 4).toString(), 'wOF2');
+      continue;
+    }
     assert.ok(url.startsWith(base), `wrong base: ${url}`);
     assert.ok(existsSync(`dist/${url.slice(base.length)}`), `missing: ${url}`);
   }

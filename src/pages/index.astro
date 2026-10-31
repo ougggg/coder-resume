@@ -2,8 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
-import FeaturedService from '../components/FeaturedService.astro';
-import '../styles/concept-a.css';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import '../styles/a203b.css';
+import '../styles/continuity.css';
+import '../styles/resume-sections.css';
+import '../styles/name-type.css';
+import '../styles/reading-flow.css';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
 import Experience from '../components/Experience.astro';
@@ -13,10 +17,11 @@ import Contact from '../components/Contact.astro';
 <Navigation />
 <main>
 <Hero />
-<FeaturedService />
-<Projects />
-<Skills />
+<FeaturedProjects />
 <Experience />
+<Skills />
+<Projects />
 </main>
 <Contact />
+<script>import '../scripts/project-rails'; import '../scripts/reading-path';</script>
 </BaseLayout>

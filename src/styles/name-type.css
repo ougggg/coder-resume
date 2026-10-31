@@ -1,0 +1,24 @@
+@font-face {
+  font-family: 'Ma Shan Zheng Name';
+  src: url('../../public/assets/fonts/name-ma-shan-zheng.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+56FD, U+6B27, U+70FD;
+}
+
+/* Only the actual name uses the brush face. Small UI text keeps its reading font. */
+.a203-hero .hero-title {
+  font-family: 'Ma Shan Zheng Name', var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -.035em;
+}
+
+.a203-hero .hero-title .name-seal {
+  font-family: var(--font-display);
+}
+
+@media (max-width: 768px) {
+  .a203-hero .hero-title { letter-spacing: -.04em; }
+}

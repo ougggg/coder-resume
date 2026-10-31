@@ -37,7 +37,8 @@
         "label": "数据一致性：",
         "text": "采用 Redis SCAN 异步清理策略保证数据一致性。"
       }
-    ]
+    ],
+    "featured": true
   },
   {
     "id": "service-project-title",
@@ -72,6 +73,7 @@
         "label": "通用模块与权限设计：",
         "text": "利用 Spring AOP + 自定义注解搭建轻量级权限校验组件。"
       }
-    ]
+    ],
+    "featured": true
   }
 ]

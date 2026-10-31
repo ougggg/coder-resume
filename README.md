@@ -21,7 +21,7 @@
 - 项目区加入 RAG 系统探索：四个可选择节点展示提问、检索、生成与输出，支持鼠标、触屏和方向键 / Home / End。
 - 链路基于智慧便民服务平台的已有技术记录，是本地交互示意，不调用模型或收集用户输入。
 - 新增缓存、多租户知识隔离、预约并发三个工程决策故事，区分已有实现、项目指标与设计考虑。
-- 访问顺序为首屏 → 系统探索与作品 → 工程决策 → 技能索引 → 经历；技能直接链接到相关作品和决策，原有完整说明保留在原生折叠内容中。
+- 访问顺序为首屏 → 精选项目 → 经历 → 技能 → 完整项目与工程资料 → 联系方式。精选概览保留成果与实现重点，完整技术说明放在项目详情；RAG、源码证据、工程决策和发布手记按需展开，深链接会自动打开目标所在的折叠区域。
 - 以本站的公开源码作为可核验作品，代码节选固定链接至已发布提交；如实标注 AI 辅助协作。
 - 工程决策提供可展开的通用方案对照，不将其表述为已发生的备选方案测试。
 - 迭代手记引用本站 2026-10-13 的实际 Pages 发布失败与修复记录，不虚构个人开发经历。
@@ -56,12 +56,15 @@ npm run preview
 
 - `src/pages/index.astro`：页面组合；`src/layouts/BaseLayout.astro`：元信息、全局资源及脚本入口。
 - `src/components/`：导航、首屏、项目、技能、经历、联系区域；保持原 DOM 类名与锚点。
-- `src/data/projects.json`：项目数据。字段为 id、type、number、title、period、outcome（value/unit/label/note）、description、technologies、details。
+- `src/data/projects.json`：项目数据。字段为 id、type、number、title、period、outcome（value/unit/label/note）、description、technologies、details，以及可选的 featured（是否精选，默认 false）。
 - `src/data/experience.json`：经历数据。字段为 id、period、role、company、可选 description、details。
-- details 每项包含 text 和可选 label。新增记录可复制相应现有对象并填写真实资料；不要提交占位履历。数组顺序即展示顺序。
+- details 每项包含 text 和可选 label。新增记录可复制相应现有对象并填写真实资料；不要提交占位履历。数组顺序即展示顺序。首页最多展示前 3 个 featured 项目；未设置任何精选时，回退展示前 3 个项目。全部项目入口始终包含完整列表。技术节点从 technologies 自动生成，无需修改背景或布局。
 - `src/data/schema.ts`：必填非空、ID 格式与唯一性、月份及起止顺序、非空技术和职责列表校验；构建遇到非法数据会失败。
 - 项目 id 同时是标题锚点，更改时须同步技能区及 RAG 的内部链接。工程决策、RAG 示意与事实说明仍在 Projects 组件中，涉及项目事实的更新要同步核对。
 - `src/scripts/site.ts`：原生交互，已添加类型；不引入客户端框架。
+- `src/scripts/reading-path.ts`：展开锚点目标所在的阅读折叠，支持初始深链接与历史导航。
+- `src/scripts/project-rails.ts`：精选项目切换、键盘操作和按实际节点位置计算的 SVG 连线；`src/data/profile.ts` 维护首屏身份信息。
+- 容量验证可用 `npm run test:scenarios`，仅在忽略目录 `.astro/scenarios/` 生成 1、3、9 项隔离样本，不会改写真实数据，也不要发布这些测试构建。
 - `public/style.css` 与 `public/assets/`：原样迁移的样式、图片、字体及许可。
 
 ### 部署路径

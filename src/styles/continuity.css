@@ -1,0 +1,182 @@
+/* Shared ink, paper and brass across the resume; original base CSS stays intact. */
+:root {
+  --bg-color: #080e0b; --bg-alt: #0d1510;
+  --text-primary: #eee4ce; --text-secondary: #b7c0af;
+  --accent-color: #d8b976; --card-border: #b19a633d;
+  --ink-surface: #101a13; --paper: #eee4ce; --brass: #d8b976;
+}
+body { background: var(--bg-color); }
+.navbar { border-bottom-color: #a7956326; }
+.navbar.scrolled { background: #080f0bf2; }
+.logo, .logo-symbol, .nav-links a.active { color: #ddc695; }
+.logo-caption, .nav-links a > span { color: #aeb7a6; }
+.nav-links .nav-contact { border-color: #baa16c55; color: #e5d7b9; }
+.motion-toggle { background: #0a140ee6; border-color: #ac985b59; color: #d8d2bb; }
+.motion-bars i { background: #cfb274; }
+.section { padding-block: 100px; }
+.section-heading { border-top: 1px solid var(--card-border); padding-top: 32px; margin-bottom: 50px; }
+.eyebrow { color: #bcaa80; font-size: 10px; letter-spacing: 2px; }
+.section-label { color: #dfd6bd; border-color: #b19a634d; font-size: 13px; }
+.section-title { color: var(--paper); font-size: clamp(29px,3vw,43px); letter-spacing: 3px; }
+.section-title span { color: #b9bca6; }
+.section-intro { color: #adb9a5; font-size: 13px; }
+.tags span, .tech-stack span { border-color: #a48e593d; background: #111a1159; color: #d2d1b6; border-radius: 0; }
+.feature-label { color: #c8b381; font-size: 10px; }
+.feature-heading h3 { color: #e4dfcc; font-weight: 400; }
+.feature-heading h3, #projects .decision-row h4, #projects .proof-copy h3 { text-wrap: balance; }
+.feature-heading > p { color: #aebbab; }
+.mobile-break { display: none; }
+#projects { padding-top: 58px; }
+#projects .works-caption { margin-bottom: 23px; }
+#projects .works-caption > span { color: #bca572; font-size: 10px; }
+#projects .works-caption > p { color: #cbd2bc; font-size: 14px; }
+#projects .projects-grid { grid-template-columns: minmax(0,1fr); gap: 0; margin-bottom: 80px; }
+#projects .project-card { display: grid; grid-template-columns: .95fr .65fr 1.5fr; gap: 36px; border: 0; border-top: 1px solid var(--card-border); border-radius: 0; padding: 34px 0; background: transparent; overflow: visible; }
+#projects .project-card:last-child { border-bottom: 1px solid var(--card-border); }
+#projects .card-header, #projects .card-body { padding: 0; min-width: 0; }
+#projects .project-kicker { margin-bottom: 16px; align-items: baseline; }
+#projects .project-type { font-size: 11px; color: #baae8b; }
+#projects .project-number { font: 22px var(--font-display); color: #c7b27d; }
+#projects .card-header h3 { font-size: clamp(22px,2vw,29px); font-weight: 400; line-height: 1.65; letter-spacing: 1px; overflow-wrap: anywhere; scroll-margin-top: 110px; }
+#projects .date { color: #aab6a2; margin-top: 15px; font-size: 11px; }
+#projects .project-outcome { display: block; margin: 0; padding: 4px 0 0 25px; border: 0; border-left: 1px solid #b19a632e; }
+#projects .outcome-value { font-size: 49px; color: #dec38a; margin-bottom: 15px; }
+#projects .outcome-value span { font-size: 19px; }
+#projects .outcome-label { font-size: 13px; color: #dedcca; }
+#projects .outcome-note { font-size: 11px; line-height: 1.8; color: #b4bea8; }
+#projects .project-desc { color: #b9c2b0; font-size: 14px; line-height: 2; margin-bottom: 17px; }
+#projects .tech-stack { margin-bottom: 20px; }
+#projects .project-disclosure summary { min-height: 48px; font-size: 13px; color: #ddc48d; }
+#projects .project-details { gap: 14px; padding-top: 10px; }
+#projects .project-details li { color: #bfc7b5; font-size: 13px; line-height: 1.9; }
+#projects .project-details strong { color: #e1ddc9; }
+/* RAG reads as an annotated engineering plate rather than another project card. */
+#projects .system-lab { position: relative; padding: 34px 40px 24px; background: linear-gradient(120deg,#172219b3,#0d1510); border: 1px solid #a08b5745; border-radius: 0; margin-bottom: 74px; }
+#projects .system-lab::before { content: ''; position: absolute; top: -1px; left: 40px; width: 90px; height: 1px; background: #d9bb7c; }
+#projects .system-mark { color: #cdb075; }
+#projects .system-context strong { color: #dcd9c5; }
+#projects .system-context p { font-size: 12px; line-height: 1.8; color: #adbaa7; }
+#projects .system-badge { border-color: #b29b6259; color: #d8c28d; background: #1b2619; border-radius: 0; }
+#projects .flow-stages::before { background: #88734280; }
+#projects .flow-orbit { background: #0c1710; border-color: #aa945b80; font-family: var(--font-display); color: #d3bc88; }
+#projects .flow-step { color: #b9c2ad; border-radius: 0; }
+#projects .flow-step strong { font-weight: 400; }
+#projects .flow-step:hover .flow-orbit, #projects .flow-step[aria-selected='true'] .flow-orbit { background: #dfc38a; border-color: #dfc38a; color: #182115; box-shadow: 0 0 22px #d2ae5e1a; }
+#projects .flow-step:hover, #projects .flow-step[aria-selected='true'] { color: #eee1bd; }
+#projects .flow-spark::after { background: #e7c985; box-shadow: 0 0 10px #dfbc70; }
+#projects .flow-panel { gap: 55px; }
+#projects .flow-panel-heading > span { color: #cbb27d; }
+#projects .flow-panel h4 { font-weight: 400; font-size: 24px; line-height: 1.75; color: #e5dfcb; }
+#projects .flow-panel-body { color: #bdc7b3; font-size: 14px; line-height: 2; }
+#projects .flow-example { color: #e4e4cd; font-size: 16px; }
+#projects .flow-principle { border-color: #b49c63; }
+#projects .flow-principle > span { color: #cfb77e; }
+#projects .flow-related { color: #ddc38e; border-color: #b19a6366; min-height: 32px; }
+#projects .system-footnote { color: #acb99f; font-size: 11px; }
+/* Source evidence keeps a quiet code margin and the same brass detailing. */
+#projects .source-proof { grid-template-columns: .9fr 1.1fr; padding-block: 42px; gap: 65px; }
+#projects .proof-copy h3 { font-size: clamp(26px,2.5vw,35px); font-weight: 400; line-height: 1.6; color: #eee4ce; }
+#projects .proof-copy > p:not(.feature-label) { color: #b7c1ad; }
+#projects .proof-facts dt { color: #9eae98; }
+#projects .proof-facts dd { color: #d1d4bc; }
+#projects .proof-code { background: #101a12; border: 1px solid #aa955a40; border-radius: 0; padding: 25px 28px; }
+#projects .code-dot { background: #dabd7a; }
+#projects .code-heading { color: #d5d4bb; }
+#projects .code-heading > span:last-child { color: #a9b69f; }
+#projects .code-annotation { color: #bac5ac; }
+#projects .proof-code pre { color: #d8c38f; scrollbar-color: #8b7d53 #101a12; }
+#projects .code-comment { color: #a8b49d; }
+#projects .proof-measures { color: #abb99f; }
+#projects .proof-measures span::before { color: #cbb27c; }
+#projects .proof-links a, #projects .delivery-links a, #projects .source-permalink { color: #dec58e; border-color: #a48d5666; }
+/* Decisions keep problem, implementation and tradeoff together in reading order. */
+#projects .engineering-notes { margin-top: 90px; }
+#projects .engineering-notes .feature-heading { margin-bottom: 35px; }
+#projects .decision-row { grid-template-columns: .8fr 2fr; column-gap: 55px; row-gap: 26px; padding-block: 36px; }
+#projects .decision-index { color: #d2b981; }
+#projects .decision-row h4 { font-size: 24px; color: #e5dfcb; font-weight: 400; margin-block: 16px; line-height: 1.65; }
+#projects .decision-row header > p { color: #acb8a1; font-size: 12px; }
+#projects .decision-body { gap: 28px; }
+#projects .decision-body > div { border-top: 1px solid #ad965b4d; padding-top: 15px; }
+#projects .decision-body h5 { font-size: 12px; color: #d3b879; font-weight: 400; }
+#projects .decision-body p { color: #bac5af; font-size: 14px; }
+#projects .decision-body strong { color: #e1c78d; }
+#projects .decision-comparison { border-top: 1px dashed #a68f5659; }
+#projects .decision-comparison summary { color: #d3bd89; font-size: 12px; min-height: 50px; }
+#projects .comparison-label { color: #a7b69f; }
+#projects .comparison-grid dt { color: #dfd8be; }
+#projects .comparison-grid dd { color: #b5c2aa; font-size: 13px; }
+#projects .notes-source { color: #a4b19a; line-height: 1.9; }
+#projects .delivery-note { margin-top: 65px; padding: 28px 32px 28px; background: #101a12; border-left-color: #c4a76d; }
+#projects .delivery-glyph { color: #ceb27a; }
+#projects .delivery-heading h3 { color: #e3dec8; font-weight: 400; }
+#projects .delivery-heading time { color: #c4ad7b; }
+#projects .delivery-intro { color: #b6c2aa; }
+#projects .delivery-steps { gap: 30px; }
+#projects .delivery-steps li { border-top: 1px solid #ab945b40; padding-top: 18px; }
+#projects .delivery-steps li > span { color: #cbb37b; }
+#projects .delivery-steps h4 { color: #dfd9c0; font-weight: 400; }
+#projects .delivery-steps p { color: #b9c5ad; font-size: 13px; }
+#projects .delivery-steps code { color: #dfc68e; }
+@media (max-width: 1100px) {
+ #projects .project-card { grid-template-columns: .85fr 1.3fr; gap: 24px 40px; }
+ #projects .card-header { grid-column: 1; grid-row: 1; }
+ #projects .project-outcome { grid-column: 1; grid-row: 2; padding-left: 0; border: 0; }
+ #projects .card-body { grid-column: 2; grid-row: 1 / span 2; }
+ #projects .decision-row { grid-template-columns: .8fr 1.5fr; gap: 25px 35px; }
+ #projects .decision-body { grid-template-columns: 1fr; gap: 19px; }
+ #projects .decision-body > div { padding-top: 12px; }
+}
+@media (max-width: 768px) {
+ .nav-links { background: #0a130dfc; border-color: #a38d5840; }
+ .section { padding-block: 70px; }
+ .section-heading { align-items: flex-start; flex-direction: column; padding-top: 25px; gap: 19px; margin-bottom: 34px; }
+ .section-title { font-size: 29px; letter-spacing: 2px; }
+ .section-intro { font-size: 13px; }
+ .eyebrow { letter-spacing: 1.5px; margin-bottom: 13px; }
+ #projects { padding-top: 32px; }
+ #projects .projects-grid { margin-bottom: 55px; }
+ #projects .project-card { grid-template-columns: minmax(0,1fr); gap: 25px; padding-block: 30px; }
+ #projects .card-header, #projects .card-body, #projects .project-outcome { grid-column: auto; grid-row: auto; }
+ #projects .card-header h3 { font-size: 25px; }
+ #projects .project-kicker { margin-bottom: 10px; }
+ #projects .date { margin-top: 10px; }
+ #projects .project-outcome { display: flex; align-items: center; gap: 20px; padding-block: 15px; border-block: 1px solid #a48d592e; }
+ #projects .outcome-value { font-size: 44px; margin: 0; }
+ #projects .project-desc { font-size: 13px; }
+ #projects .system-lab { padding: 26px 20px 20px; margin-bottom: 50px; }
+ #projects .system-lab::before { left: 20px; width: 60px; }
+ #projects .system-context { grid-template-columns: 24px minmax(0,1fr); }
+ #projects .system-mark { font-size: 27px; }
+ #projects .feature-heading { flex-direction: column; align-items: flex-start; gap: 14px; }
+ #projects .feature-heading h3 { font-size: 25px; }
+ #projects .flow-panel { gap: 18px; }
+ #projects .flow-panel h4 { font-size: 22px; line-height: 1.7; }
+ #projects .flow-panel-body { font-size: 13px; }
+ #projects .is-enhanced .flow-panel { min-height: 350px; }
+ #projects .flow-step strong { font-size: 12px; }
+ #projects .flow-step small { display: none; }
+ #projects .source-proof { grid-template-columns: minmax(0,1fr); gap: 30px; padding-block: 35px; }
+ #projects .proof-copy h3 { font-size: 28px; }
+ #projects .proof-code { padding: 20px 17px; }
+ #projects .engineering-notes { margin-top: 60px; }
+ #projects .decision-row { grid-template-columns: minmax(0,1fr); gap: 25px; padding-block: 30px; }
+ #projects .decision-row h4 { font-size: 24px; }
+ #projects .decision-row h4 br, #projects .mobile-break { display: block; }
+ #projects .decision-body { border: 0; padding-left: 0; gap: 20px; }
+ #projects .decision-body h5 { margin-bottom: 8px; }
+ #projects .decision-body p { font-size: 13px; }
+ #projects .comparison-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+ #projects .delivery-note { padding: 25px 20px; margin-top: 50px; }
+ #projects .delivery-heading { flex-wrap: wrap; gap: 12px; }
+ #projects .delivery-heading > div { flex: 1; min-width: 0; }
+ #projects .delivery-heading h3 { font-size: 22px; }
+ #projects .delivery-heading time { margin-left: 40px; }
+ #projects .delivery-steps { grid-template-columns: minmax(0,1fr); gap: 20px; }
+}
+@media print {
+ :root { --text-primary: #18231c; --text-secondary: #18231c; }
+ .section, #projects .system-lab, #projects .proof-code, #projects .delivery-note { background: white; }
+ #projects .project-card { grid-template-columns: 1fr; break-inside: avoid; }
+ #projects .card-header, #projects .card-body, #projects .project-outcome { grid-column: auto; grid-row: auto; }
+}
