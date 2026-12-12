@@ -2,8 +2,11 @@
 import { featuredProjects } from '../data/resume';
 import { projectTechnologies } from '../data/selection';
 import { profile } from '../data/profile';
+import { orderProjectStories } from '../data/project-stories';
+// The opening scene stays stable while readers explore the chapters below.
+const selected = orderProjectStories(featuredProjects).slice(0, 1);
 ---
-<section id="hero" class="hero-section a203-hero" aria-labelledby="hero-title" style={`--hero-art: url("${import.meta.env.BASE_URL}assets/a203b-landscape.webp")`}>
+<section id="hero" class="hero-section a203-hero narrative-hero" aria-labelledby="hero-title" style={`--hero-art: url("${import.meta.env.BASE_URL}assets/a203b-landscape.webp")`}>
   <div class="hero-scene" aria-hidden="true">
     <div class="scene-parallax"><div class="landscape"></div></div>
     <div class="scene-shade"></div><div class="mist mist-back"></div>
@@ -11,18 +14,18 @@ import { profile } from '../data/profile';
   </div>
   <div class="container hero-content">
     <div class="hero-text">
-      <p class="hero-preface">软件工程 · AI 应用<span>Portfolio / {new Date().getFullYear()}</span></p>
+      <p class="hero-preface"><span class="preface-rule" aria-hidden="true"></span>开发者作品集<span>软件工程 / AI 应用</span></p>
       <h1 id="hero-title" class="hero-title">{profile.name}<span class="name-seal" aria-hidden="true">代码<br />山海</span></h1>
       <p class="hero-role">{profile.roles.map((role, index) => <><span>{role}</span>{index < profile.roles.length - 1 && <span class="role-divider" aria-hidden="true">/</span>}</>)}</p>
       <div class="hero-introduction">{profile.introduction.map(line => <p>{line}</p>)}</div>
       <div class="cta-buttons">
-        <a class="btn-primary" href="#featured-projects">探索我的作品 <span aria-hidden="true">↗</span></a>
+        <a class="btn-primary" href="#featured-projects">查看项目作品 <span aria-hidden="true">↗</span></a>
         <a class="btn-secondary" href={profile.resumeUrl} download="欧国烽-开发工程师.pdf">下载简历 <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
-  <div class="hero-tech-scene" aria-label="精选项目相关技术">
-    {featuredProjects.map((project, index) => <div data-hero-tech-group={project.id} hidden={index !== 0}>
+  <div class="hero-tech-scene" role="group" aria-label="精选项目相关技术">
+    {selected.map((project, index) => <div data-hero-tech-group={project.id} hidden={index !== 0}>
       <p class="hero-tech-context">{project.title}<span>技术切片</span></p>
       <div class="hero-tech-rail" data-node-rail>
         <svg data-node-lines aria-hidden="true"><path /></svg>
@@ -31,5 +34,5 @@ import { profile } from '../data/profile';
     </div>)}
   </div>
   <p class="scene-caption">{profile.statement}<span aria-hidden="true">—</span></p>
-  <div class="container hero-bottom"><a class="scroll-down" href="#featured-projects"><span class="scroll-icon" aria-hidden="true">↓</span>向下，探索工程与想象</a><span class="scene-location">山海有境 · 代码无界</span></div>
+  <div class="container hero-bottom"><a class="scroll-down" href="#featured-projects"><span class="scroll-icon" aria-hidden="true">↓</span>从山水之间，走进工程实践</a><span class="scene-location">山海有境 · 代码无界</span></div>
 </section>

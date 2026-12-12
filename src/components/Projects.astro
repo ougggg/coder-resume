@@ -1,9 +1,10 @@
 ---
 import { projects } from '../data/resume';
 import ProjectCard from './ProjectCard.astro';
+import ReadingMark from './ReadingMark.astro';
 ---
 <!-- Projects Section -->
-    <section id="projects" class="section">
+    <section id="projects" class="section archive-section">
         <div class="container">
             <div class="section-heading fade-in"><div><p class="eyebrow"><span class="section-label">项目作品</span> 01 / SELECTED WORKS</p><h2 class="section-title">让想法，<span>有迹可循。</span></h2></div><p class="section-intro">把代码写进现实，<br>构建有温度、能解决问题的作品。</p></div>
             <div class="works-caption"><span>SELECTED BUILDS</span><p>从链路，到完整产品。</p></div>
@@ -18,7 +19,7 @@ import ProjectCard from './ProjectCard.astro';
             </div>
 
             <div class="reading-library-heading"><h3>进一步探索</h3><p>工程细节与实践记录，按需展开。</p></div>
-            <details class="reading-disclosure" data-reading-disclosure id="reading-rag"><summary><span class="reading-summary-title">RAG 请求链路</span><span class="reading-summary-note">交互示意 · 展开探索</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">
+            <details class="reading-disclosure" data-reading-disclosure id="reading-rag"><summary><ReadingMark kind="rag" /><span class="reading-summary-title">RAG 请求链路</span><span class="reading-summary-note">交互示意 · 展开探索</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">
             <section class="system-lab fade-in" aria-labelledby="system-title">
                 <div class="feature-heading"><div><p class="feature-label">SYSTEM EXPLORER / 交互式系统切片</p><h3 id="system-title">一个问题，<br class="mobile-break" />怎样抵达答案？</h3></div><p>沿着光点，探索 RAG 的四个环节。</p></div>
                 <div class="system-context"><span class="system-mark" aria-hidden="true">✳</span><div><strong>智慧便民服务平台 · AI 智能助手</strong><p>基于项目中的 LangChain4j + RedisSearch 方案，展示知识问答的核心链路。</p></div><span class="system-badge">交互示意</span></div>
@@ -38,7 +39,7 @@ import ProjectCard from './ProjectCard.astro';
                 <p class="system-footnote"><span aria-hidden="true">↳</span> 选择节点查看细节 · 示例不发送网络请求 <span class="flow-keyboard-hint">· 支持方向键切换</span></p>
             </section>
 </div></details>
-            <details class="reading-disclosure" data-reading-disclosure id="reading-source"><summary><span class="reading-summary-title">本站源码与实现</span><span class="reading-summary-note">公开源码 · 查看证据</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">
+            <details class="reading-disclosure" data-reading-disclosure id="reading-source"><summary><ReadingMark kind="source" /><span class="reading-summary-title">本站源码与实现</span><span class="reading-summary-note">公开源码 · 查看证据</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">
             <article class="source-proof fade-in" id="portfolio-proof" aria-labelledby="proof-title">
                 <div class="proof-copy">
                     <p class="feature-label">OPEN SOURCE / 一份可以核验的作品</p>
@@ -59,7 +60,7 @@ const shouldRun = motion.allowed() &amp;&amp; !idle;</code></pre>
                 </div>
             </article>
 </div></details>
-            <details class="reading-disclosure" data-reading-disclosure id="reading-decisions"><summary><span class="reading-summary-title">三个工程决策</span><span class="reading-summary-note">性能、隔离与并发 · 展开阅读</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">
+            <details class="reading-disclosure" data-reading-disclosure id="reading-decisions"><summary><ReadingMark kind="decisions" /><span class="reading-summary-title">三个工程决策</span><span class="reading-summary-note">性能、隔离与并发 · 展开阅读</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">
             <section class="engineering-notes" aria-labelledby="decisions-title">
                 <div class="feature-heading fade-in"><div><p class="feature-label">ENGINEERING NOTES / 我的工程决策</p><h3 id="decisions-title">方案背后，是具体的取舍。</h3></div><p>从已有项目与经历中，展开三个实现切片。</p></div>
                 <article class="decision-row fade-in" id="decision-cache"><header><span class="decision-index">01 / 性能</span><h4>让高频访问<br>少走一次远路。</h4><p>企业级智能云图之家</p><div class="tags"><span>Caffeine</span><span>Redis</span></div></header><div class="decision-body"><div><h5>要解决什么</h5><p>云图库接口的响应效率，需要在频繁访问的数据上得到改善。</p></div><div><h5>我如何实现</h5><p>组合 Caffeine 本地缓存与 Redis，构建二级缓存体系；使用 Redis SCAN 异步清理策略处理数据一致性。</p></div><div><h5>结果与取舍</h5><p>项目记录的接口响应速度提升为 <strong>400%</strong>。本地缓存减少远程访问，也让更新与失效策略成为必须关注的部分。</p></div></div><details class="decision-comparison"><summary><span>方案对照 · 只使用 Redis，还是增加本地缓存？</span><span aria-hidden="true">+</span></summary><p class="comparison-label">通用设计分析 · 不作为备选方案的实际测试记录</p><dl class="comparison-grid"><div><dt>仅 Redis</dt><dd>缓存集中管理，但命中仍需要一次网络访问。</dd></div><div><dt>Caffeine + Redis</dt><dd>本地命中可减少远程访问，同时要处理各实例本地缓存的更新与失效。</dd></div><div><dt>选择边界</dt><dd>根据访问热点、数据更新频率和一致性要求判断是否值得增加一级缓存。</dd></div></dl></details></article>
@@ -68,7 +69,7 @@ const shouldRun = motion.allowed() &amp;&amp; !idle;</code></pre>
                 <p class="notes-source">实现与指标来自本页项目、经历记录；“取舍”补充对应方案的设计考虑。</p>
             </section>
 </div></details>
-            <details class="reading-disclosure" data-reading-disclosure id="reading-delivery"><summary><span class="reading-summary-title">一次发布排查</span><span class="reading-summary-note">2026.10.13 · 展开手记</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">            <aside class="delivery-note fade-in" id="delivery-note" aria-labelledby="delivery-title">
+            <details class="reading-disclosure" data-reading-disclosure id="reading-delivery"><summary><ReadingMark kind="delivery" /><span class="reading-summary-title">一次发布排查</span><span class="reading-summary-note">2026.10.13 · 展开手记</span><span class="reading-summary-symbol" aria-hidden="true">+</span></summary><div class="reading-content">            <aside class="delivery-note fade-in" id="delivery-note" aria-labelledby="delivery-title">
                 <div class="delivery-heading"><span class="delivery-glyph" aria-hidden="true">↳</span><div><p class="feature-label">FIELD NOTE / 这页的一次真实迭代</p><h3 id="delivery-title">页面完成之后，<br class="delivery-title-break">还要让它正确上线。</h3></div><time datetime="2026-10-13">2026.10.13</time></div>
                 <p class="delivery-intro">这个站点的一次发布排查：提交已经上传，GitHub Pages 却未能部署。问题最终定位到发布目录配置。</p>
                 <ol class="delivery-steps"><li><span>01</span><div><h4>现象</h4><p>构建失败，部署步骤被跳过。</p></div></li><li><span>02</span><div><h4>定位</h4><p>构建读取不存在的 <code>/docs</code>，页面文件实际位于仓库根目录。</p></div></li><li><span>03</span><div><h4>修复与验证</h4><p>发布目录改为 <code>/</code>，重新构建后部署成功，并检查首页与静态资源。</p></div></li></ol>

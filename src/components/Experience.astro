@@ -1,22 +1,28 @@
 ---
 import { experiences } from '../data/resume';
 import ExperienceItem from './ExperienceItem.astro';
+const firstYear = [...experiences].map(item => item.period.slice(0, 4)).sort()[0];
+const latest = experiences.some(item => item.period.endsWith('至今')) ? '至今' : [...experiences].map(item => item.period.split(' - ')[1]).sort().at(-1);
 ---
-<!-- Experience Section -->
-    <section id="experience" class="section alt-bg">
-        <div class="container">
-            <div class="section-heading fade-in"><div><p class="eyebrow"><span class="section-label">实习经历</span> 03 / MY JOURNEY</p><h2 class="section-title">走过的路，<span>皆为养分。</span></h2></div><p class="section-intro">在真实的业务里打磨技术，<br>在每一次探索中，拓宽自己的边界。</p></div>
-            <div class="timeline">
-
-                <!-- Experience 1 -->
-                {experiences.map(experience => <ExperienceItem experience={experience} />)}
-
-                <!-- Experience 2 -->
-
-
-                <!-- Experience 3 -->
-
-
-            </div>
-        </div>
-    </section>
+<section id="experience" class="section alt-bg journey-section" style={`--journey-art: url("${import.meta.env.BASE_URL}assets/fairyland.webp")`}>
+  <div class="container journey-layout">
+    <header class="section-heading journey-preface fade-in">
+      <div class="journey-landscape" aria-hidden="true">
+        <svg viewBox="0 0 320 420" fill="none" preserveAspectRatio="xMidYMid slice">
+          <path d="M-30 336C25 286 58 321 91 263S151 194 174 235s42 10 68-39 55-50 100-32" />
+          <path d="M-30 355C25 305 58 340 91 282S151 213 174 254s42 10 68-39 55-50 100-32" />
+          <path d="M-30 374C25 324 58 359 91 301S151 232 174 273s42 10 68-39 55-50 100-32" />
+          <path d="M-30 393C25 343 58 378 91 320S151 251 174 292s42 10 68-39 55-50 100-32" />
+          <path d="M-30 412C25 362 58 397 91 339S151 270 174 311s42 10 68-39 55-50 100-32" />
+        </svg>
+      </div>
+      <p class="eyebrow"><span class="section-label">实习经历</span> 03 / MY JOURNEY</p>
+      <h2 class="section-title">走过的路，<span>皆为养分。</span></h2>
+      <p class="section-intro">在真实的业务里打磨技术，<br />在每一次探索中，拓宽自己的边界。</p>
+      <p class="journey-span" aria-hidden="true"><span>{firstYear}</span><i></i><span>{latest}</span></p>
+    </header>
+    <div class="timeline">
+      {experiences.map(experience => <ExperienceItem experience={experience} />)}
+    </div>
+  </div>
+</section>

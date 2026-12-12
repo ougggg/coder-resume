@@ -1,0 +1,143 @@
+/* Capability atlas and engineering folios share the site's ink, jade and brass. */
+#skills.capabilities-section { position: relative; isolation: isolate; overflow: clip; background: #10221b; border-block: 1px solid #ad966230; }
+#skills.capabilities-section::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--middle-art) center / cover; opacity: .1; mask-image: linear-gradient(180deg,transparent,#000 65%,transparent); pointer-events: none; }
+#skills .section-heading { border-top: 0; padding-top: 0; margin-bottom: 40px; }
+#skills .capability-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 70px; align-items: start; }
+#skills .capability-atlas { position: sticky; top: 112px; margin: 0; min-width: 0; }
+#skills .capability-atlas figcaption { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 16px; border-bottom: 1px solid #b8a16c50; }
+#skills .capability-atlas h3 { font: 400 24px var(--font-display); color: #e1cf9f; letter-spacing: 3px; }
+#skills .capability-atlas figcaption > span { color: #b4c3af; font-size: 11px; }
+#skills .capability-map { position: relative; aspect-ratio: 1; isolation: isolate; margin-block: 10px; }
+#skills .capability-traces { position: absolute; width: 100%; height: 100%; inset: 0; stroke: #b29e6240; stroke-width: .8; pointer-events: none; z-index: -1; }
+#skills .capability-traces > circle:nth-child(3) { stroke: #cbb47799; }
+#skills .capability-traces > circle:nth-child(4) { stroke: #cbb47733; }
+#skills .atlas-topography { stroke: #8d9c7140; }
+#skills .capability-branch { stroke: #bca26880; stroke-width: 1; }
+#skills .capability-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; place-content: center; width: 27%; aspect-ratio: 1; border-radius: 50%; background: #14291f; text-align: center; gap: 5px; }
+#skills .capability-center > span { font: 400 39px/1.3 var(--font-display); letter-spacing: 5px; color: #e2d2aa; }
+#skills .capability-center small { font-size: 10px; color: #b5bc9e; letter-spacing: 1px; }
+#skills .capability-node { position: absolute; left: var(--map-x); top: var(--map-y); transform: translate(-50%,-50%); display: grid; justify-items: center; gap: 6px; width: 180px; padding: 12px 9px; color: #d9ddc9; background: radial-gradient(ellipse,#10221b 48%,#10221b00 74%); text-align: center; }
+#skills .capability-glyph { font: 400 30px/1.1 var(--font-display); color: #c6b17c; height: 36px; }
+#skills .capability-node strong { font-size: 15px; font-weight: 400; }
+#skills .capability-node small { color: #b6c0ab; font-size: 10px; line-height: 1.7; }
+#skills .capability-node:hover, #skills .capability-node:focus-visible { background: radial-gradient(ellipse,#233b2e 35%,#10221b00 75%); color: #f5e1ac; }
+#skills .capability-node:hover .capability-glyph { color: #edd39a; }
+#skills .capability-map-note { border-top: 1px solid #b8a16c35; padding-top: 17px; font-size: 12px; line-height: 1.9; color: #b5c1aa; }
+#skills .capability-entry { padding: 25px 0 24px; border-top: 1px solid #b8a16c4d; scroll-margin-top: 110px; }
+#skills .capability-entry:first-child { padding-top: 0; border-top: 0; }
+#skills .capability-entry-heading { display: flex; gap: 20px; align-items: baseline; margin-bottom: 12px; }
+#skills .capability-ordinal { font: 400 14px var(--font-display); color: #b6a074; }
+#skills .capability-entry h3 { font: 400 25px/1.5 var(--font-display); letter-spacing: 2px; color: #e6dcc3; }
+#skills .capability-entry > p { color: #b9c5b3; font-size: 14px; line-height: 1.9; }
+#skills .capability-entry .skill-scope { margin: 5px 0 0; }
+#skills .capability-entry .skill-scope summary { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #c5c8b1; min-height: 40px; }
+#skills .capability-entry .skill-scope[open] p { line-height: 1.9; font-size: 14px; margin: 12px 0; color: #cbd1c0; }
+#skills .capability-proof { display: inline-flex; align-items: center; gap: 18px; min-height: 40px; margin-top: 3px; color: #dfc18a; font-size: 12px; border-bottom: 1px solid #b6a06b60; }
+#skills .capability-map--dense { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; aspect-ratio: auto; padding-block: 24px; }
+#skills .capability-map--dense .capability-node { position: static; transform: none; width: auto; }
+#skills .capability-map--dense :is(.capability-center,.capability-traces) { display: none; }
+
+/* Archive sheets: actual records above, four distinct entry marks below. */
+#projects.archive-section { position: relative; isolation: isolate; background: #0b1712; padding-block: 76px 86px; }
+#projects.archive-section::before { content: ''; position: absolute; pointer-events: none; z-index: -1; top: 0; right: 0; width: min(46%,560px); height: 330px; opacity: .12; background: repeating-radial-gradient(ellipse at 100% 0,transparent 0 22px,#baa37150 23px,transparent 24px 41px); mask-image: linear-gradient(180deg,#000,transparent); }
+#projects.archive-section .section-heading { margin-bottom: 34px; padding-top: 0; border: 0; }
+#projects.archive-section .works-caption { color: #b9c2ad; }
+#projects.archive-section .project-card { padding: 32px 25px; grid-template-columns: .95fr .58fr 1.4fr; border-block-color: #ab95624d; }
+#projects.archive-section .project-card:nth-child(odd) { background: #19302366; }
+#projects.archive-section .project-number { font-size: 35px; line-height: 1; color: #bda776; }
+#projects.archive-section .outcome-value { font-size: 41px; }
+#projects.archive-section .project-outcome { border-color: #bba16b30; }
+#projects.archive-section .tech-stack span { border-radius: 3px; border-color: #b39b6238; }
+#projects.archive-section .projects-grid { margin-bottom: 56px; border-inline: 0; border-radius: 5px; overflow: clip; }
+#projects.archive-section .reading-library-heading { align-items: center; margin-bottom: 0; padding-bottom: 23px; }
+#projects.archive-section .reading-library-heading h3 { font: 400 27px/1.5 var(--font-display); letter-spacing: 3px; }
+#projects.archive-section .reading-disclosure { position: relative; border-color: #b9a16a4d; }
+#projects.archive-section .reading-disclosure > summary { grid-template-columns: 66px minmax(0,1fr) minmax(0,.85fr) 24px; gap: 28px; min-height: 112px; padding: 19px 23px; background: #15291f66; }
+#projects.archive-section .reading-disclosure:nth-of-type(even) > summary { background: #10221980; }
+#projects.archive-section .reading-disclosure > summary:hover { background: #1c3326; }
+#projects.archive-section .reading-mark { width: 61px; height: 61px; color: #c7b17b; }
+#projects.archive-section .reading-mark-ring { stroke: #b7a06b50; stroke-dasharray: 1 5; }
+#projects.archive-section .reading-summary-title { font-family: var(--font-display); font-size: 23px; letter-spacing: 1px; }
+#projects.archive-section .reading-summary-note { font-size: 12px; color: #b8c2ac; }
+#projects.archive-section .reading-summary-symbol { font-size: 26px; }
+#projects.archive-section .reading-disclosure[open] > summary { border-left: 2px solid #d3b77a; background: #213728; padding-left: 21px; }
+#projects.archive-section .reading-content { padding: 20px 25px 28px; background: #102219; border-inline: 0; border-radius: 0 0 4px 4px; }
+#projects.archive-section :is(a,summary):focus-visible, #skills.capabilities-section :is(a,summary):focus-visible { outline: 2px solid #e0c38c; outline-offset: 4px; }
+
+/* Long reading rules taper at their ends; focus outlines remain solid. */
+#skills :is(.capability-atlas figcaption,.capability-map-note,.capability-entry),
+#experience :is(.timeline-content,.experience-list li),
+#projects.archive-section :is(.project-card,.reading-disclosure) {
+ border-image: linear-gradient(90deg,transparent,#b6a06b2b 14%,#b6a06b2b 86%,transparent) 1;
+}
+#projects.archive-section .reading-disclosure > summary { border-radius: 4px; }
+#projects.archive-section .reading-disclosure[open] > summary { border-radius: 4px 4px 0 0; border-left-color: #d3b77a88; }
+@media (max-width: 1050px) {
+ #skills .capability-layout { gap: 36px; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); }
+ #skills .capability-node { width: 145px; }
+ #projects.archive-section .project-card { column-gap: 22px; padding-inline: 19px; }
+}
+@media (max-width: 768px) {
+ #skills .capability-layout { grid-template-columns: minmax(0,1fr); gap: 34px; }
+ #skills .capability-atlas { position: relative; top: auto; max-width: 510px; margin-inline: auto; width: 100%; }
+ #skills .capability-entry { padding-block: 23px; }
+ #skills .capability-entry h3 { font-size: 24px; }
+ #projects.archive-section .project-card { grid-template-columns: minmax(0,1fr); padding: 25px 20px; gap: 20px; }
+ #projects.archive-section .project-outcome { display: flex; padding: 0; border: 0; margin: 0; gap: 24px; }
+ #projects.archive-section .outcome-value { font-size: 36px; margin: 0; }
+ #projects.archive-section .reading-disclosure > summary { grid-template-columns: 48px minmax(0,1fr) 22px; gap: 5px 15px; padding: 19px 14px; }
+ #projects.archive-section .reading-mark { width: 45px; height: 45px; grid-column: 1; grid-row: 1 / 3; }
+ #projects.archive-section .reading-summary-title { font-size: 20px; grid-column: 2; grid-row: 1; }
+ #projects.archive-section .reading-summary-note { grid-column: 2; grid-row: 2; font-size: 11px; }
+ #projects.archive-section .reading-summary-symbol { grid-column: 3; grid-row: 1 / 3; }
+ #projects.archive-section .reading-disclosure[open] > summary { padding-left: 12px; }
+ #projects.archive-section .reading-content { padding-inline: 13px; }
+}
+@media (max-width: 430px) {
+ #skills .capability-node { width: 138px; padding-inline: 4px; gap: 5px; }
+ #skills .capability-node strong { font-size: 13px; }
+ #skills .capability-node small { font-size: 10px; }
+ #skills .capability-glyph { font-size: 27px; height: 30px; }
+ #skills .capability-center > span { font-size: 29px; letter-spacing: 3px; }
+ #skills .capability-center small { font-size: 8px; letter-spacing: 0; }
+ #skills .capability-map-note { font-size: 11px; }
+}
+@media (max-width: 360px) {
+ #skills .capability-node { width: 122px; }
+ #skills .capability-center > span { font-size: 25px; }
+ #skills .capability-center small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ #skills.capabilities-section *, #projects.archive-section * { transition: none; }
+}
+/* Blend within existing section padding: shared edge colors, no extra spacer. */
+:is(#experience,#skills,#projects,#contact) { --chapter-blend: clamp(64px,7vw,112px); }
+.portfolio-narrative .works-epilogue { border-top: 0; background: linear-gradient(180deg,#08120f,#0a1510); }
+.portfolio-narrative .works-epilogue::before { display: none; }
+.portfolio-narrative .case-study--ink .case-scenery { mask-image: linear-gradient(180deg,transparent,#000 45%,#000 75%,transparent); }
+#experience.journey-section {
+ border-block: 0;
+ background: linear-gradient(180deg,#0a1510,#101f19 var(--chapter-blend),#101f19 calc(100% - var(--chapter-blend)),#10221b);
+}
+#skills.capabilities-section {
+ border-block: 0;
+ background: linear-gradient(180deg,#10221b,#10221b calc(100% - var(--chapter-blend)),#0b1712);
+}
+#projects.archive-section { background: linear-gradient(180deg,#0b1712,#0b1712 calc(100% - var(--chapter-blend)),#0a120d); }
+#projects.archive-section::before { mask-image: linear-gradient(180deg,transparent,#000 22%,transparent); }
+#contact { border-top: 0; }
+#contact::before { mask-image: linear-gradient(180deg,transparent,#000 var(--chapter-blend)); }
+@media print {
+ #experience.journey-section, #skills.capabilities-section, #projects.archive-section, .portfolio-narrative .works-epilogue { background: white; }
+ #skills.capabilities-section::before, #projects.archive-section::before { display: none; }
+ #skills .capability-atlas { display: none; }
+ #skills .capability-layout { display: block; }
+ #projects.archive-section *, #skills.capabilities-section * { color: #18231c !important; }
+ #projects.archive-section .reading-disclosure > summary, #projects.archive-section .reading-content, #projects.archive-section .project-card { background: white !important; }
+ #projects.archive-section .reading-mark { display: none; }
+ #projects.archive-section .reading-disclosure > summary { display: flex; }
+ #projects.archive-section .projects-grid { overflow: visible; }
+ #skills :is(.capability-atlas figcaption,.capability-map-note,.capability-entry),
+ #experience :is(.timeline-content,.experience-list li),
+ #projects.archive-section :is(.project-card,.reading-disclosure) { border-image: none; border-color: #aaa; }
+}

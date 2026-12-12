@@ -38,6 +38,8 @@
 
 ### 本地运行
 
+Windows 可双击根目录的 `启动网站.cmd`，自动打开本地网页；保留终端窗口运行，按 `Ctrl+C` 停止。脚本使用项目自带 Node，不自动安装依赖。需要仅启动服务时可传入 `--no-open`。
+
 使用 npm 9.6.5+ 安装。系统 Node 22.11 可用于安装；项目固定了 Node 22.23.4 开发依赖，npm scripts 自动使用项目运行时，不修改系统 Node。首次安装时外层 npm 可能提示 engine warning；实际构建由项目 Node 执行。
 
 ```bash
@@ -58,12 +60,14 @@ npm run preview
 - `src/components/`：导航、首屏、项目、技能、经历、联系区域；保持原 DOM 类名与锚点。
 - `src/data/projects.json`：项目数据。字段为 id、type、number、title、period、outcome（value/unit/label/note）、description、technologies、details，以及可选的 featured（是否精选，默认 false）。
 - `src/data/experience.json`：经历数据。字段为 id、period、role、company、可选 description、details。
-- details 每项包含 text 和可选 label。新增记录可复制相应现有对象并填写真实资料；不要提交占位履历。数组顺序即展示顺序。首页最多展示前 3 个 featured 项目；未设置任何精选时，回退展示前 3 个项目。全部项目入口始终包含完整列表。技术节点从 technologies 自动生成，无需修改背景或布局。
+- `src/data/skills.ts`：技能原文、技术标签与作品锚点；顺序同时驱动技术经纬图和阅读索引。图示表达能力与作品的关联，不表示熟练度评分。新增超过四个方向时自动改为网格索引。
+- details 每项包含 text 和可选 label。新增记录可复制相应现有对象并填写真实资料；不要提交占位履历。数组顺序决定完整列表与精选候选顺序。首页最多选取前 3 个 featured 项目，未设置任何精选时回退选取前 3 个；选中案例按 `project-stories.ts` 的叙事顺序展示，未配置叙事的新项目保持原顺序。全部项目入口始终包含完整列表。首屏技术节点从 technologies 自动生成，无需修改背景或布局。
 - `src/data/schema.ts`：必填非空、ID 格式与唯一性、月份及起止顺序、非空技术和职责列表校验；构建遇到非法数据会失败。
 - 项目 id 同时是标题锚点，更改时须同步技能区及 RAG 的内部链接。工程决策、RAG 示意与事实说明仍在 Projects 组件中，涉及项目事实的更新要同步核对。
 - `src/scripts/site.ts`：原生交互，已添加类型；不引入客户端框架。
 - `src/scripts/reading-path.ts`：展开锚点目标所在的阅读折叠，支持初始深链接与历史导航。
-- `src/scripts/project-rails.ts`：精选项目切换、键盘操作和按实际节点位置计算的 SVG 连线；`src/data/profile.ts` 维护首屏身份信息。
+- `src/scripts/project-rails.ts`：项目章节锚点、阅读位置提示，以及按实际节点位置计算的首屏 SVG 连线。首屏固定呈现当前主项目的技术切片，避免阅读其他章节时因技术名长度不同而发生布局移动；`src/data/profile.ts` 维护首屏身份信息。
+- `src/data/project-stories.ts`：精选案例的展示顺序、分层 / 工程链图示与实现记录关联。`ProjectDiagram.astro` 按数据生成节点和连线；无专属叙事的新项目自动显示真实实现重点，不要求修改组件。`project-diagram.ts` 处理技术焦点切换和键盘操作。
 - 容量验证可用 `npm run test:scenarios`，仅在忽略目录 `.astro/scenarios/` 生成 1、3、9 项隔离样本，不会改写真实数据，也不要发布这些测试构建。
 - `public/style.css` 与 `public/assets/`：原样迁移的样式、图片、字体及许可。
 
@@ -78,7 +82,9 @@ npm run build
 npm test
 ```
 
-上传整个 `dist/` 到对应路径；资源入口使用 Astro BASE_URL，CSS 中图片和字体保持相对路径。切回根路径前清除 SITE_BASE 或设为 `/`。GitHub Pages 需要发布构建产物，不能继续直接发布源码分支根目录；本轮未修改远程 Pages 设置或进行部署。
+本站 [GitHub Pages](https://ougggg.github.io/coder-resume/) 使用 `gh-pages` 分支根目录。构建和测试通过后，将 `dist/` 内的文件发布到该分支根目录，并保留空文件 `.nojekyll`，确保 `_astro/` 资源可访问。发布提交注明对应源码 SHA。仅推送源码不会更新线上站点。
+
+资源入口使用 Astro BASE_URL，CSS 中图片和字体保持相对路径。切回根路径前清除 SITE_BASE 或设为 `/`。
 
 简历 PDF 沿用原来的远程地址；跨域链接是否直接下载取决于远程响应头和浏览器，可能在浏览器内打开。
 

@@ -486,6 +486,16 @@ type Particle = { x: number; y: number; radius: number; speed: number; opacity: 
         select(0);
         selectFromHash();
         window.addEventListener('hashchange', selectFromHash);
+        // Re-entering the current fragment does not emit hashchange. Reveal the
+        // requested step before the native anchor scroll and focus take place.
+        document.addEventListener('click', event => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const anchor = event.target instanceof Element
+                ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+            if (!anchor || lab.contains(anchor)) return;
+            const index = panels.findIndex(panel => `#${panel.id}` === anchor.getAttribute('href'));
+            if (index !== -1) select(index);
+        }, { capture: true });
         lab.classList.add('is-enhanced');
         let visible = false;
         const sync = () => lab.classList.toggle('flow-idle', !visible || document.hidden);

@@ -1,32 +1,38 @@
-<!-- Skills Section: a concise index into the work above. -->
-    <section id="skills" class="section">
-        <div class="container">
-            <div class="section-heading fade-in"><div><p class="eyebrow"><span class="section-label">专业技能</span> 02 / EXPERTISE</p><h2 class="section-title">向下扎根，<span>向上生长。</span></h2></div><p class="section-intro">从能力出发，回到具体的实现。<br>选择一个方向，查看对应作品。</p></div>
-            <div class="skills-grid">
-                <div class="skill-card fade-in">
-                    <div class="skill-top"><div class="skill-icon" aria-hidden="true">{'{}'}</div><span>01</span></div>
-                    <div class="skill-summary"><h3>Java 核心</h3><p>JUC、Stream 与异步任务编排。</p></div>
-                    <a class="skill-jump" href="#cloud-project-title">云图库 · 并发采集 <span aria-hidden="true">↗</span></a>
-                    <details class="skill-scope"><summary>完整技术范围</summary><p>扎实的并发与集合基础，熟练 Lambda/Stream 流。遵循阿里开发规范，注重代码优雅性。</p><div class="tags"><span>JUC</span><span>Stream API</span><span>自定义注解</span></div></details>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-top"><div class="skill-icon" aria-hidden="true">▱</div><span>02</span></div>
-                    <div class="skill-summary"><h3>主流框架</h3><p>Spring Boot、MyBatis-Plus 与权限组件。</p></div>
-                    <a class="skill-jump" href="#decision-concurrency">预约服务 · 并发控制 <span aria-hidden="true">↗</span></a>
-                    <details class="skill-scope"><summary>完整技术范围</summary><p>精通 Spring Boot 开发，熟练整合 MyBatis-Plus。熟悉 Spring Security/JWT 认证体系。</p><div class="tags"><span>Spring Boot</span><span>MyBatis-Plus</span><span>Spring Session</span></div></details>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-top"><div class="skill-icon" aria-hidden="true">✳</div><span>03</span></div>
-                    <div class="skill-summary"><h3>AI 工程化</h3><p>LangChain4j、RAG 与 Agent 工具链。</p></div>
-                    <a class="skill-jump" href="#projects">探索知识问答链路 <span aria-hidden="true">↗</span></a>
-                    <details class="skill-scope"><summary>完整技术范围</summary><p>丰富的 LLM 应用落地经验。熟练使用 LangChain4j 构建 RAG 系统，具备 Agent 智能体开发经验。</p><div class="tags"><span>LangChain4j</span><span>RAG</span><span>Prompt Engineering</span></div></details>
-                </div>
-                <div class="skill-card fade-in">
-                    <div class="skill-top"><div class="skill-icon" aria-hidden="true">⌘</div><span>04</span></div>
-                    <div class="skill-summary"><h3>中间件与数据库</h3><p>MySQL、Redis 与 WebSocket 实时通信。</p></div>
-                    <a class="skill-jump" href="#decision-cache">多级缓存 · 性能优化 <span aria-hidden="true">↗</span></a>
-                    <details class="skill-scope"><summary>完整技术范围</summary><p>熟悉 MySQL 索引优化，Redis + Caffeine 多级缓存体系。掌握 WebSocket 实时通信。</p><div class="tags"><span>MySQL</span><span>Redis</span><span>WebSocket</span><span>COS</span></div></details>
-                </div>
-            </div>
+---
+import { skills } from '../data/skills';
+const mapped = skills.map((skill, index) => {
+  const angle = (-135 + index * 360 / skills.length) * Math.PI / 180;
+  return { ...skill, x: 50 + Math.cos(angle) * 35, y: 50 + Math.sin(angle) * 35 };
+});
+---
+<section id="skills" class="section capabilities-section" style={`--middle-art: url("${import.meta.env.BASE_URL}assets/fairyland.webp")`}>
+  <div class="container">
+    <div class="section-heading fade-in"><div><p class="eyebrow"><span class="section-label">专业技能</span> 02 / EXPERTISE</p><h2 class="section-title">向下扎根，<span>向上生长。</span></h2></div><p class="section-intro">从能力出发，回到具体的实现。<br />选择一个方向，查看对应作品。</p></div>
+    <div class="capability-layout">
+      <figure class="capability-atlas" aria-labelledby="capability-map-title">
+        <figcaption><h3 id="capability-map-title">技术经纬</h3><span>能力与作品的关联</span></figcaption>
+        <div class:list={['capability-map', { 'capability-map--dense': skills.length > 4 }]}>
+          <svg class="capability-traces" viewBox="0 0 600 600" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="300" cy="300" r="232" /><circle cx="300" cy="300" r="211" stroke-dasharray="1 10" />
+            <circle cx="300" cy="300" r="95" /><circle cx="300" cy="300" r="87" />
+            <path class="atlas-topography" d="M90 310Q160 120 288 250T520 230 M70 340Q170 160 288 280T535 260 M60 370Q180 200 288 310T550 290" />
+            {mapped.map(skill => <path class="capability-branch" d={`M300 300 Q${300 + (skill.x * 6 - 300) * .25} ${skill.y * 6} ${skill.x * 6} ${skill.y * 6}`} />)}
+          </svg>
+          <div class="capability-center" aria-hidden="true"><span>构建</span><small>以工程，成作品</small></div>
+          {mapped.map(skill => <a class="capability-node" href={skill.href} style={`--map-x:${skill.x}%;--map-y:${skill.y}%`}>
+            <span class="capability-glyph" aria-hidden="true">{skill.glyph}</span><strong>{skill.title}</strong><small>{skill.evidence}<span aria-hidden="true"> ↗</span></small>
+          </a>)}
         </div>
-    </section>
+        <p class="capability-map-note">循着一条技术路径，走进具体的工程实践。</p>
+      </figure>
+      <div class="capability-index">
+        {skills.map((skill, index) => <article class="capability-entry" id={`skill-${skill.id}`}>
+          <div class="capability-entry-heading"><span class="capability-ordinal" aria-hidden="true">{String(index + 1).padStart(2,'0')}</span><h3>{skill.title}</h3></div>
+          <p>{skill.summary}</p>
+          <details class="skill-scope"><summary>完整技术范围</summary><p>{skill.scope}</p><div class="tags">{skill.tags.map(tag => <span>{tag}</span>)}</div></details>
+          <a class="capability-proof" href={skill.href}>{skill.evidence} <span aria-hidden="true">↗</span></a>
+        </article>)}
+      </div>
+    </div>
+  </div>
+</section>

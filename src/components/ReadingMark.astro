@@ -1,0 +1,11 @@
+---
+interface Props { kind: 'rag' | 'source' | 'decisions' | 'delivery' }
+const { kind } = Astro.props;
+const paths = {
+  rag: 'M12 16h14v14H12z M38 34h14v14H38z M24 44h8 M19 30v12h19 M45 34V22H26 M42 19l3 3-3 3',
+  source: 'M22 18L9 32l13 14 M42 18l13 14-13 14 M36 12L28 52',
+  decisions: 'M32 52V28 M12 12v12l20 12 20-12V12 M8 16l4-4 4 4 M48 16l4-4 4 4 M26 48l6 6 6-6',
+  delivery: 'M10 20h44v32H10z M10 28h44 M18 24h.1 M24 24h.1 M24 39l6 6 12-14',
+};
+---
+<svg class="reading-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" class="reading-mark-ring" /><path d={paths[kind]} /></svg>

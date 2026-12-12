@@ -1,4 +1,4 @@
-/** Data-driven project selection and geometry-based node connections. */
+/** Native chapter navigation and geometry-based hero node connections. */
 function initializeProjectRails() {
   const rails = [...document.querySelectorAll<HTMLElement>('[data-node-rail]')];
   let frame: number | null = null;
@@ -46,88 +46,31 @@ function initializeProjectRails() {
     if (frame === null) frame = window.requestAnimationFrame(drawRails);
   };
 
-  const keepSelectorInView = (selector: HTMLElement) => {
-    const rail = selector.closest<HTMLElement>('[data-node-rail]');
-    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
-    const bounds = rail.getBoundingClientRect();
-    const rect = selector.getBoundingClientRect();
-    let left = rail.scrollLeft;
-    if (rect.left < bounds.left + 12) left += rect.left - bounds.left - 12;
-    else if (rect.right > bounds.right - 12) left += rect.right - bounds.right + 12;
-    if (left === rail.scrollLeft) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    rail.scrollTo({
-      left,
-      behavior: reduced || document.body.classList.contains('is-paused') ? 'auto' : 'smooth',
+  const chapters = [...document.querySelectorAll<HTMLElement>('[data-case-study]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-case-link]')];
+  let currentCase = '';
+  let navigationFrame: number | null = null;
+  const updateChapter = () => {
+    navigationFrame = null;
+    const readingLine = (document.querySelector<HTMLElement>('.navbar')?.offsetHeight || 80) + 100;
+    let current = chapters[0]?.dataset.caseStudy;
+    chapters.forEach(chapter => {
+      if (chapter.getBoundingClientRect().top <= readingLine) current = chapter.dataset.caseStudy;
+    });
+    if (!current || current === currentCase) return;
+    currentCase = current;
+    links.forEach(link => {
+      if (link.dataset.caseLink === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   };
-
-  document.querySelectorAll<HTMLElement>('[data-project-showcase]').forEach((root, rootIndex) => {
-    const selectors = [...root.querySelectorAll<HTMLElement>('[data-project-select]')];
-    const panels = selectors.map(selector => root.querySelector<HTMLElement>(
-      `[data-project-panel="${CSS.escape(selector.dataset.projectSelect || '')}"]`));
-    const tablist = root.querySelector<HTMLElement>('[data-project-tabs]');
-    if (!selectors.length || panels.some(panel => !panel) || !tablist) return;
-    const validPanels = panels as HTMLElement[];
-    const techGroups = [...document.querySelectorAll<HTMLElement>('[data-hero-tech-group]')];
-
-    tablist.setAttribute('role', 'tablist');
-    selectors.forEach((selector, index) => {
-      selector.id ||= `project-tab-${rootIndex}-${index}`;
-      selector.setAttribute('role', 'tab');
-      selector.setAttribute('aria-controls', validPanels[index].id);
-      validPanels[index].setAttribute('role', 'tabpanel');
-      validPanels[index].setAttribute('aria-labelledby', selector.id);
-    });
-    const select = (index: number, focus = false) => {
-      const id = selectors[index].dataset.projectSelect;
-      selectors.forEach((selector, current) => {
-        selector.setAttribute('aria-selected', String(current === index));
-        selector.tabIndex = current === index ? 0 : -1;
-        validPanels[current].hidden = current !== index;
-      });
-      techGroups.forEach(group => {
-        group.hidden = group.dataset.heroTechGroup !== id;
-      });
-      if (focus) selectors[index].focus({ preventScroll: true });
-      schedule();
-    };
-    const hashIndex = () => {
-      let hash = '';
-      try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch { return -1; }
-      return validPanels.findIndex(panel => panel.id === hash);
-    };
-    selectors.forEach((selector, index) => {
-      selector.addEventListener('click', event => {
-        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        select(index);
-        keepSelectorInView(selector);
-      }, { capture: true });
-      selector.addEventListener('keydown', event => {
-        let next: number | undefined;
-        if (event.key === 'ArrowRight') next = (index + 1) % selectors.length;
-        if (event.key === 'ArrowLeft') next = (index + selectors.length - 1) % selectors.length;
-        if (event.key === 'Home') next = 0;
-        if (event.key === 'End') next = selectors.length - 1;
-        if (event.key === ' ') next = index;
-        if (next === undefined) return;
-        event.preventDefault();
-        select(next, true);
-        keepSelectorInView(selectors[next]);
-      });
-    });
-    const initial = hashIndex();
-    select(initial < 0 ? 0 : initial);
-    root.classList.add('is-enhanced');
-    window.addEventListener('hashchange', () => {
-      const index = hashIndex();
-      if (index < 0) return;
-      const wasHidden = validPanels[index].hidden;
-      select(index);
-      if (wasHidden) validPanels[index].scrollIntoView({ block: 'start', behavior: 'auto' });
-    });
-  });
+  const scheduleNavigation = () => {
+    if (navigationFrame === null) navigationFrame = window.requestAnimationFrame(updateChapter);
+  };
+  window.addEventListener('scroll', scheduleNavigation, { passive: true });
+  window.addEventListener('resize', scheduleNavigation, { passive: true });
+  window.addEventListener('hashchange', scheduleNavigation);
+  scheduleNavigation();
 
   rails.forEach(rail => rail.addEventListener('scroll', schedule, { passive: true }));
   window.addEventListener('resize', schedule, { passive: true });

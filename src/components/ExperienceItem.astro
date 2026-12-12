@@ -2,12 +2,13 @@
 import type { Experience } from '../data/schema';
 interface Props { experience: Experience }
 const { experience } = Astro.props;
+const year = experience.period.slice(0, 4);
 ---
-<article class="timeline-item fade-in">
-  <div class="timeline-dot"></div>
-  <div class="timeline-date"><span>{experience.period}</span></div>
+<article class="timeline-item fade-in" id={experience.id} aria-labelledby={`${experience.id}-role`}>
+  <div class="timeline-dot" aria-hidden="true"></div>
+  <div class="timeline-date"><span class="journey-year" aria-hidden="true">{year}</span><span class="journey-period">{experience.period}</span></div>
   <div class="timeline-content">
-    <h3>{experience.role}</h3>
+    <h3 id={`${experience.id}-role`}>{experience.role}</h3>
     <h4>{experience.company}</h4>
     {experience.description && <p class="role-desc">{experience.description}</p>}
     <ul class="experience-list">{experience.details.map(detail => <li>{detail.label && <strong>{detail.label}</strong>}{detail.label && ' '}{detail.text}</li>)}</ul>

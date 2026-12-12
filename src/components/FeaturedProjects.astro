@@ -1,31 +1,42 @@
 ---
 import { projects, featuredProjects } from '../data/resume';
+import { projectTechnologies } from '../data/selection';
+import { getProjectStory, orderProjectStories } from '../data/project-stories';
+import ProjectDiagram from './ProjectDiagram.astro';
+const selected = orderProjectStories(featuredProjects);
 ---
-<section class="featured-projects" id="featured-projects" aria-labelledby="featured-heading" data-project-showcase>
-  <div class="container">
-    <header class="featured-header"><div><p class="collection-label">Selected works</p><h2 id="featured-heading">精选项目<span>把想法写进现实。</span></h2></div><a class="all-projects-link" href="#projects">全部项目 <span>{projects.length.toString().padStart(2,'0')}</span><span aria-hidden="true">↗</span></a></header>
-    <div class="project-index" data-node-rail data-project-tabs aria-label="精选项目导航">
-      <svg data-node-lines aria-hidden="true"><path /></svg>
-      {featuredProjects.map((project, index) => <a class="project-index-item" href={`#featured-panel-${project.id}`} data-project-select={project.id} aria-controls={`featured-panel-${project.id}`}>
-        <i data-node-point aria-hidden="true"></i><span class="project-index-number">{String(index+1).padStart(2,'0')}</span><strong>{project.title}</strong><span class="project-index-type">{project.type}</span>
-      </a>)}
+<section class="featured-projects portfolio-narrative" id="featured-projects" aria-labelledby="featured-heading" style={`--case-art: url("${import.meta.env.BASE_URL}assets/fairyland.webp")`}>
+  <header class="works-prologue">
+    <div class="container works-prologue-inner">
+      <div><p class="works-caption">作品选集 / 工程实践</p><h2 id="featured-heading">让技术，回应真实问题。</h2></div>
+      <a class="works-archive" href="#projects">全部项目 <span>{projects.length.toString().padStart(2, '0')}</span><span aria-hidden="true">↗</span></a>
+      <nav class="case-navigation" aria-label="精选项目目录">
+        {selected.map((project, index) => <a href={`#featured-panel-${project.id}`} data-case-link={project.id}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{project.title}<span aria-hidden="true">↘</span></a>)}
+      </nav>
     </div>
-    <div class="project-panels">
-      {featuredProjects.map((project, index) => <article class="project-panel" id={`featured-panel-${project.id}`} data-project-panel={project.id} aria-labelledby={`featured-title-${project.id}`}>
-        <div class="project-story">
-          <p class="project-editorial-meta"><span>{String(index+1).padStart(2,'0')} / {project.type}</span><span>{project.period}</span></p>
+  </header>
+  {selected.map((project, index) => {
+    const story = getProjectStory(project.id);
+    const tone = story?.tone || (index % 2 === 0 ? 'paper' : 'ink');
+    return <article class:list={['case-study', `case-study--${tone}`, { 'case-study--compact': !story }]} id={`featured-panel-${project.id}`} data-case-study={project.id} aria-labelledby={`featured-title-${project.id}`}>
+      <div class="case-scenery" aria-hidden="true"></div>
+      <div class="container case-layout">
+        <header class="case-copy">
+          <p class="case-meta"><span class="case-ordinal">{String(index + 1).padStart(2, '0')}</span><span>{project.type}</span><span class="case-period">{project.period}</span></p>
           <h3 id={`featured-title-${project.id}`}>{project.title}</h3>
-          <p class="project-editorial-description">{project.description}</p>
-          <p class="project-editorial-outcome"><strong>{project.outcome.value}<small>{project.outcome.unit}</small></strong><span>{project.outcome.label}<small>{project.outcome.note}</small></span></p>
-          <a class="project-detail-link" data-open-project href={`#${project.id}`}>查看完整项目 <span aria-hidden="true">↗</span></a>
-        </div>
-        <aside class="project-focus" aria-label={`${project.title}实现重点`}>
-          <p class="focus-caption">实现重点</p>
-          <ul>{project.details.slice(0, 3).map(detail => <li><span aria-hidden="true">↳</span>{detail.label?.replace(/[:：]$/, '') || detail.text}</li>)}</ul>
-          <p class="focus-note">技术栈与完整实现收录于项目详情。</p>
-        </aside>
-      </article>)}
-    </div>
-    <p class="collection-note">以真实项目为线索，连接技术选择与工程实践。<a href="#projects">继续探索全部作品 <span aria-hidden="true">↓</span></a></p>
-  </div>
+          {story && <p class="case-thesis">{story.thesis}</p>}
+          <p class="case-summary">{project.description}</p>
+          <ul class="case-technologies" aria-label="项目技术栈">{projectTechnologies(project).map(tech => <li>{tech}</li>)}</ul>
+          <div class="case-result"><p><strong>{project.outcome.value}<small>{project.outcome.unit}</small></strong><span>{project.outcome.label}</span></p><p class="case-result-note">{project.outcome.note}<small>{story?.metricNote || '来自原项目记录'}</small></p></div>
+          <a class="case-record-link" href={`#${project.id}`} data-open-project>查看完整项目记录 <span aria-hidden="true">↗</span></a>
+        </header>
+        {story ? <ProjectDiagram project={project} story={story} /> : <div class="case-fallback"><p>实现重点</p><ul>{project.details.map(detail => <li>{detail.label && <strong>{detail.label}</strong>}{detail.text}</li>)}</ul></div>}
+        <details class="case-source-record">
+          <summary><span>技术实现记录<small>{project.details.length} 项实现 · 展开阅读</small></span><span class="case-disclosure-sign" aria-hidden="true">+</span></summary>
+          <ul>{project.details.map(detail => <li>{detail.label && <h4>{detail.label.replace(/[:：]$/, '')}</h4>}<p>{detail.text}</p></li>)}</ul>
+        </details>
+      </div>
+    </article>;
+  })}
+  <footer class="works-epilogue"><div class="container"><p>作品之外，还有一路积累的经验。</p><a href="#experience">继续阅读工作经历 <span aria-hidden="true">↓</span></a></div></footer>
 </section>
